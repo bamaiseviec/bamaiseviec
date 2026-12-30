@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bà mai se việc — Chi tiết JD</title>
+  <style>
+    :root {
+      --bg: #fdf7f2;
+      --card: #ffffff;
+      --ink: #2b2623;
+      --muted: #6e6259;
+      --accent: #c96b7a;
+      --accent-soft: #fae8ec;
+      --line: #efe4da;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 16px 16px 92px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    h1 { margin: 10px 0 6px; font-size: 24px; line-height: 1.25; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pill { background: var(--bg); border-radius: 14px; padding: 12px; }
+    .pill small { display: block; color: var(--muted); font-size: 12px; }
+    .pill strong { font-size: 15px; }
+    .note {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .grid-main { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .card h2 { margin: 0 0 10px; font-size: 17px; }
+    .card p { margin: 0; line-height: 1.6; white-space: pre-line; }
+    @media (min-width: 760px) {
+      .summary { grid-template-columns: repeat(4, 1fr); }
+      .grid-main { grid-template-columns: 1fr 1fr; }
+      .span-2 { grid-column: 1 / -1; }
+    }
+    .cta-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.96);
+      border-top: 1px solid var(--line);
+      padding: 10px 14px;
+      display: flex; gap: 10px; justify-content: center;
+    }
+    .btn {
+      text-decoration: none; padding: 12px 16px; border-radius: 12px;
+      font-weight: 700; font-size: 14px; text-align: center; flex: 1; max-width: 240px;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-zalo { background: #e8f3ff; color: #0068ff; }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app">Đang tải thông tin vị trí...</div>
+  <div class="cta-bar">
+    <a class="btn btn-primary" id="btn-email" href="mailto:bamaiseviec@gmail.com">Gửi CV / Email</a>
+    <a class="btn btn-zalo" id="btn-zalo" href="https://zalo.me/0708978127" target="_blank" rel="noopener">Nhắn Zalo Bà mai</a>
+  </div>
+
+  <script>
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDuhO0xy1PX-4pPDKYN1qbIhH4J7w5cdkV744x8sAWMhWSgxJqhNfIjEXKo3YtNFOj1AqECzVmkFww/pub?gid=1104330624&single=true&output=csv";
+    const EMAIL_NHAN_CV = "bamaiseviec@gmail.com";
+    const ZALO_PHONE = "0708978127";
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], col = "", inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { col += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { row.push(col); col = ""; }
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(col); rows.push(row); row = []; col = "";
+        } else { col += ch; }
+      }
+      if (col.length || row.length) { row.push(col); rows.push(row); }
+      const headers = (rows.shift() || []).map(h => h.trim());
+      return rows.filter(r => r.some(Boolean)).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = (r[idx] || "").trim());
+        return obj;
+      });
+    }
+
+    function block(title, content, cls = "") {
+      return content ? `<div class="card ${cls}"><h2>${title}</h2><p>${content}</p></div>` : "";
+    }
+
+    async function init() {
+      const id = (new URLSearchParams(location.search).get("id") || "").trim();
+      const res = await fetch(CSV_URL);
+      const data = parseCSV(await res.text());
+      const jd = data.find(x => x["Mã job"] === id) || data.find(x => x["Hiện trạng"] === "Đang tuyển") || data[0];
+      if (!jd) { document.getElementById("app").textContent = "Chưa có dữ liệu job."; return; }
+
+      const ma = jd["Mã job"] || "JD";
+      const vt = jd["Vị trí"] || "Vị trí tuyển dụng";
+      const kv = [jd["Địa điểm"], jd["Thành phố"]].filter(Boolean).join(", ") || "-";
+
+      document.title = `${ma} - ${vt} | Bà mai se việc`;
+      document.getElementById("btn-email").href =
+        `mailto:${EMAIL_NHAN_CV}?subject=${encodeURIComponent("Ứng tuyển " + ma + " - " + vt)}`;
+      document.getElementById("btn-zalo").href = `https://zalo.me/${ZALO_PHONE}`;
+
+      document.getElementById("app").innerHTML = `
+        <div class="hero">
+          <span class="badge">${ma} · ${jd["Hiện trạng"] || "Đang tuyển"}</span>
+          <h1>${vt}</h1>
+          <div class="meta">${jd["Company"] || "Bà mai se việc"}</div>
+          <div class="summary">
+            <div class="pill"><small>Mức lương</small><strong>${jd["Mức lương"] || "Thỏa thuận"}</strong></div>
+            <div class="pill"><small>Thời gian</small><strong>${jd["Thời gian làm việc"] || "Trao đổi khi PV"}</strong></div>
+            <div class="pill"><small>Khu vực</small><strong>${kv}</strong></div>
+            <div class="pill"><small>Mã tin</small><strong>${ma}</strong></div>
+          </div>
+        </div>
+        ${jd["Ghi chú cho ứng viên"] ? `<div class="note"><strong>Lời nhắn của Bà mai:</strong> ${jd["Ghi chú cho ứng viên"]}</div>` : ""}
+        <div class="grid-main">
+          ${block("Công việc chính", jd["Description"], "span-2")}
+          ${block("Yêu cầu", jd["Requirements"])}
+          ${block("Quyền lợi", jd["Benefits"])}
+        </div>
+      `;
+    }
+    init().catch(() => {
+      document.getElementById("app").textContent = "Không đọc được Sheet. Kiểm tra lại link CSV của tab Web_Public nhé.";
+    });
+  </script>
+</body>
+</html>
