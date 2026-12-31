@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bà mai se việc — Chi tiết JD</title>
+  <title>Bà mai se việc — Mai mối người giỏi × việc ngon</title>
   <style>
     :root {
       --card: rgba(255, 255, 255, 0.94);
@@ -19,7 +19,7 @@
       --line: #ece2d9;
     }
     * { box-sizing: border-box; min-width: 0; }
-    html, body { max-width: 100%; overflow-x: hidden; }
+    html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -44,13 +44,20 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 22px;
-      padding: 18px 16px;
+      padding: 20px 16px;
       margin-bottom: 12px;
       backdrop-filter: blur(6px);
     }
+    .brand-link {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
     .logo-box {
-      width: 78px;
-      height: 78px;
+      width: 82px;
+      height: 82px;
       border-radius: 999px;
       overflow: hidden;
       border: 3px solid #f2d5dc;
@@ -60,8 +67,47 @@
       box-shadow: 0 6px 18px rgba(38, 54, 122, 0.08);
     }
     .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .brand-name { font-weight: 800; font-size: 20px; color: var(--brand); line-height: 1.2; }
+    .brand-name { font-weight: 800; font-size: 21px; color: var(--brand); line-height: 1.2; }
     .brand-tag { font-size: 13px; color: var(--muted); }
+    .home-intro {
+      margin: 4px 0 0;
+      max-width: 560px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .home-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 8px;
+      width: 100%;
+    }
+    .home-btn {
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .home-btn-primary { background: var(--accent); color: #fff; }
+    .home-btn-pool { background: var(--pool-bg); color: var(--pool-ink); border: 1px solid #e7d5dc; }
+    .home-btn-zalo { background: #e8f3ff; color: #0068ff; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--brand);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
 
     .hero, .card {
       background: var(--card);
@@ -180,7 +226,7 @@
 
     @media (min-width: 640px) {
       body { padding: 18px 18px 118px; }
-      .logo-box { width: 88px; height: 88px; }
+      .logo-box { width: 92px; height: 92px; }
       .summary { grid-template-columns: repeat(2, 1fr); }
       .filters { flex-wrap: nowrap; }
       .select { width: 175px; flex: 0 0 auto; }
@@ -236,14 +282,17 @@
 </head>
 <body>
   <div class="wrap">
-    <header class="topbar">
-      <div class="logo-box">
-        <img src="logo.png" alt="Logo Bà mai se việc" onerror="this.style.display='none'; this.parentNode.textContent='💗';" />
-      </div>
-      <div>
-        <div class="brand-name">Bà mai se việc</div>
-        <div class="brand-tag">Mai mối · Người giỏi × Việc ngon</div>
-      </div>
+    <header class="topbar" id="topbar">
+      <a class="brand-link" href="./">
+        <div class="logo-box">
+          <img src="logo.png" alt="Logo Bà mai se việc" onerror="this.style.display='none'; this.parentNode.textContent='💗';" />
+        </div>
+        <div>
+          <div class="brand-name">Bà mai se việc</div>
+          <div class="brand-tag">Mai mối · Người giỏi × Việc ngon</div>
+        </div>
+      </a>
+      <div id="home-hero-extra"></div>
     </header>
     <div id="app">Đang tải thông tin vị trí...</div>
   </div>
@@ -258,9 +307,11 @@
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDuhO0xy1PX-4pPDKYN1qbIhH4J7w5cdkV744x8sAWMhWSgxJqhNfIjEXKo3YtNFOj1AqECzVmkFww/pub?gid=1104330624&single=true&output=csv";
     const EMAIL_NHAN_CV = "bamaiseviec@gmail.com";
     const ZALO_PHONE = "0708978127";
+    const TALENT_POOL_URL = "https://forms.gle/XnrpqXLx5WXhYJ416";
 
     let openJobs = [];
     let currentId = "";
+    let isHomeMode = true;
     let showMore = false;
     let searchQuery = "";
     let selectedCity = "";
@@ -362,7 +413,7 @@
         .sort((a, b) => tagWeight(a) - tagWeight(b));
     }
 
-    function renderBoard() {
+    function renderBoard(titleText) {
       const cities = [...new Set(openJobs.map(j => pick(j, ["thành phố", "thanh_pho"])).filter(Boolean))];
       const cityOptions = [`<option value="">Tất cả thành phố</option>`]
         .concat(cities.map(c => `<option value="${c}" ${c === selectedCity ? "selected" : ""}>${c}</option>`))
@@ -375,7 +426,8 @@
 
       const filtered = getFilteredJobs();
       const hasFilter = Boolean(searchQuery.trim() || selectedCity || selectedTag);
-      const items = (showMore || hasFilter) ? filtered : filtered.slice(0, 6);
+      const showLimit = isHomeMode ? 12 : 6;
+      const items = (showMore || hasFilter) ? filtered : filtered.slice(0, showLimit);
 
       const htmlItems = items.length
         ? items.map(j => {
@@ -383,7 +435,7 @@
             const vt = pick(j, ["vị trí", "tieu_de"]) || "Vị trí tuyển dụng";
             const luong = pick(j, ["mức lương", "luong"]) || "Thỏa thuận";
             const kv = [pick(j, ["địa điểm", "dia_diem"]), pick(j, ["thành phố", "thanh_pho"])].filter(Boolean).join(", ");
-            const active = ma === currentId ? "active" : "";
+            const active = (!isHomeMode && ma === currentId) ? "active" : "";
             const chips = renderTagChips(j);
             return `
               <a class="job-item ${active}" href="?id=${encodeURIComponent(ma)}">
@@ -398,14 +450,14 @@
           }).join("")
         : `<p class="empty-tip">Chưa có vị trí đang tuyển khớp bộ lọc — bạn có thể gửi CV vào sổ Bà mai ở thanh bên dưới nhé.</p>`;
 
-      const toggleBtn = (!hasFilter && filtered.length > 6)
+      const toggleBtn = (!hasFilter && filtered.length > showLimit)
         ? `<button class="toggle-btn" type="button" onclick="toggleBoard()">${showMore ? "Thu gọn" : "Xem thêm (" + filtered.length + ")"}</button>`
         : "";
 
       return `
-        <div class="card span-2">
+        <div class="card span-2" id="job-board">
           <div class="board-head">
-            <h2 style="margin:0;">Vị trí đang tuyển tại Bà mai se việc (${filtered.length})</h2>
+            <h2 style="margin:0;">${titleText} (${filtered.length})</h2>
             ${toggleBtn}
           </div>
           <div class="filters">
@@ -418,14 +470,29 @@
       `;
     }
 
-    function renderPage() {
-      const jd = openJobs.find(x => pick(x, ["mã job", "ma_jd"]) === currentId) || openJobs[0];
+    function renderHome() {
+      document.title = "Bà mai se việc — Mai mối người giỏi × việc ngon";
+      document.getElementById("btn-email").href = `mailto:${EMAIL_NHAN_CV}?subject=${encodeURIComponent("Gửi CV tìm việc cùng Bà mai se việc")}`;
+      document.getElementById("btn-zalo").href = `https://zalo.me/${ZALO_PHONE}`;
+      document.getElementById("home-hero-extra").innerHTML = `
+        <p class="home-intro">Tổng hợp các vị trí đang tuyển được chọn lọc rõ ràng về lương, địa điểm và quyền lợi. Xem nhanh, ứng tuyển gọn.</p>
+        <div class="home-actions">
+          <a class="home-btn home-btn-primary" href="#job-board">Xem ${openJobs.length} job đang tuyển</a>
+          <a class="home-btn home-btn-pool" href="${TALENT_POOL_URL}" target="_blank" rel="noopener">Gửi CV vào sổ Bà mai</a>
+          <a class="home-btn home-btn-zalo" href="https://zalo.me/${ZALO_PHONE}" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>
+        </div>
+      `;
+      document.getElementById("app").innerHTML = renderBoard("Tất cả vị trí đang tuyển");
+    }
 
+    function renderDetail() {
+      const jd = openJobs.find(x => pick(x, ["mã job", "ma_jd"]) === currentId) || openJobs[0];
       if (!jd) {
         document.getElementById("app").textContent = "Hiện chưa có vị trí đang tuyển nào mở.";
         return;
       }
 
+      document.getElementById("home-hero-extra").innerHTML = "";
       const ma = pick(jd, ["mã job", "ma_jd"]) || "JD";
       currentId = ma;
       const vt = pick(jd, ["vị trí", "tieu_de"]) || "Vị trí tuyển dụng";
@@ -440,22 +507,17 @@
       const req = pick(jd, ["requirements", "yeu_cau"]);
       const ben = pick(jd, ["benefits", "quyen_loi"]);
 
-      const activeEl = document.activeElement;
-      const hadSearchFocus = activeEl && activeEl.id === "job-search";
-      const caretPos = hadSearchFocus ? activeEl.selectionStart : null;
-
       document.title = `${ma} - ${vt} | Bà mai se việc`;
       document.getElementById("btn-email").href =
         `mailto:${EMAIL_NHAN_CV}?subject=${encodeURIComponent("Ứng tuyển " + ma + " - " + vt)}`;
       document.getElementById("btn-zalo").href = `https://zalo.me/${ZALO_PHONE}`;
 
-      const chips = renderTagChips(jd);
-
       document.getElementById("app").innerHTML = `
+        <a class="back-link" href="./">← Quay lại danh sách job</a>
         <div class="hero">
           <div class="badges-row">
             <span class="code-chip">${ma}</span>
-            ${chips}
+            ${renderTagChips(jd)}
           </div>
           <h1>${vt}</h1>
           <div class="meta">${cty}</div>
@@ -471,9 +533,18 @@
           ${block("Công việc chính", desc, "span-2")}
           ${block("Yêu cầu", req)}
           ${block("Quyền lợi", ben)}
-          ${renderBoard()}
+          ${renderBoard("Vị trí đang tuyển khác tại Bà mai se việc")}
         </div>
       `;
+    }
+
+    function renderPage() {
+      const activeEl = document.activeElement;
+      const hadSearchFocus = activeEl && activeEl.id === "job-search";
+      const caretPos = hadSearchFocus ? activeEl.selectionStart : null;
+
+      if (isHomeMode) renderHome();
+      else renderDetail();
 
       const input = document.getElementById("job-search");
       if (input) {
@@ -491,7 +562,10 @@
     window.handleTag = function(val) { selectedTag = val; renderPage(); };
 
     async function init() {
-      currentId = (new URLSearchParams(location.search).get("id") || "").trim();
+      const idParam = (new URLSearchParams(location.search).get("id") || "").trim();
+      isHomeMode = !idParam;
+      currentId = idParam;
+
       const res = await fetch(CSV_URL);
       const allJobs = parseCSV(await res.text());
       openJobs = allJobs.filter(isOpenJob);
