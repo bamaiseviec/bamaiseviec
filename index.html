@@ -77,29 +77,34 @@
       gap: 6px;
       align-items: center;
     }
-    .badge {
+    .code-chip {
       display: inline-block;
-      background: var(--live-bg);
-      color: var(--live-ink);
+      background: #f1f5f9;
+      color: #475569;
       font-weight: 700;
-      font-size: 12px;
-      padding: 4px 10px;
+      font-size: 11.5px;
+      padding: 4px 9px;
       border-radius: 999px;
     }
     .tag-chip {
       display: inline-block;
       font-weight: 700;
       font-size: 11.5px;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .tag-moi { background: #ccfbf1; color: #0f766e; }
-    .tag-gap { background: #ffedd5; color: #c2410c; }
-    .tag-sll { background: #e0f2fe; color: #0369a1; }
-    .tag-fresher { background: #f3e8ff; color: #7e22ce; }
-    .tag-luong { background: #fef3c7; color: #b45309; }
-    .tag-default { background: #f1f5f9; color: #334155; }
+    .tag-moi { background: #ccfbf1; color: #0f766e; border: 1px solid #99f6e4; }
+    .tag-gap { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
+    .tag-sll { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .tag-fresher { background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+    .tag-luong {
+      background: linear-gradient(135deg, #fef08a, #fde68a);
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.22);
+    }
+    .tag-default { background: #fae8ec; color: #9d174d; border: 1px solid #fbcfe8; }
 
     h1 { margin: 10px 0 6px; font-size: 21px; line-height: 1.25; color: var(--brand); }
     .meta { color: var(--muted); font-size: 14px; line-height: 1.45; margin-bottom: 14px; }
@@ -169,7 +174,7 @@
       border-radius: 14px;
       padding: 12px 14px;
     }
-    .job-item:hover, .job-item.active { border-color: var(--live-ink); background: #f3fdf6; }
+    .job-item:hover, .job-item.active { border-color: var(--accent); background: #fff6f8; }
     .job-title { font-weight: 700; font-size: 14.5px; color: var(--brand); }
     .job-sub { color: var(--muted); font-size: 12.5px; }
 
@@ -311,7 +316,7 @@
       if (s.includes("gấp") || s.includes("gap")) return "tag-gap";
       if (s.includes("số lượng") || s.includes("sll")) return "tag-sll";
       if (s.includes("fresher") || s.includes("không yêu cầu")) return "tag-fresher";
-      if (s.includes("lương") || s.includes("thưởng")) return "tag-luong";
+      if (s.includes("thu nhập") || s.includes("lương") || s.includes("thưởng") || s.includes("hấp dẫn")) return "tag-luong";
       return "tag-default";
     }
 
@@ -320,7 +325,8 @@
       if (tags.some(t => t === "mới" || t.includes("mới") || t.includes("new"))) return 1;
       if (tags.some(t => t.includes("gấp") || t.includes("gap"))) return 2;
       if (tags.some(t => t.includes("số lượng") || t.includes("sll"))) return 3;
-      if (tags.length) return 4;
+      if (tags.some(t => t.includes("thu nhập") || t.includes("lương") || t.includes("hấp dẫn"))) return 4;
+      if (tags.length) return 5;
       return 9;
     }
 
@@ -377,16 +383,16 @@
             const vt = pick(j, ["vị trí", "tieu_de"]) || "Vị trí tuyển dụng";
             const luong = pick(j, ["mức lương", "luong"]) || "Thỏa thuận";
             const kv = [pick(j, ["địa điểm", "dia_diem"]), pick(j, ["thành phố", "thanh_pho"])].filter(Boolean).join(", ");
-            const tt = pick(j, ["hiện trạng", "trang_thai"]) || "Đang tuyển";
             const active = ma === currentId ? "active" : "";
+            const chips = renderTagChips(j);
             return `
               <a class="job-item ${active}" href="?id=${encodeURIComponent(ma)}">
                 <div class="badges-row">
-                  <span class="badge">${tt}</span>
-                  ${renderTagChips(j)}
+                  <span class="code-chip">${ma}</span>
+                  ${chips}
                 </div>
                 <div class="job-title">${vt}</div>
-                <div class="job-sub">${ma}${kv ? " · " + kv : ""}${luong ? " · " + luong : ""}</div>
+                <div class="job-sub">${kv ? kv + " · " : ""}${luong}</div>
               </a>
             `;
           }).join("")
@@ -423,12 +429,11 @@
       const ma = pick(jd, ["mã job", "ma_jd"]) || "JD";
       currentId = ma;
       const vt = pick(jd, ["vị trí", "tieu_de"]) || "Vị trí tuyển dụng";
-      const tt = pick(jd, ["hiện trạng", "trang_thai"]) || "Đang tuyển";
       const luong = pick(jd, ["mức lương", "luong"]) || "Thỏa thuận";
       const gio = pick(jd, ["thời gian làm việc", "gio_lam"]) || "Trao đổi khi PV";
       const kv = [pick(jd, ["địa điểm", "dia_diem"]), pick(jd, ["thành phố", "thanh_pho"])].filter(Boolean).join(", ") || "-";
       const tags = getTags(jd);
-      const tagDisplay = tags.length ? tags.join(" · ") : "Đang cập nhật";
+      const tagDisplay = tags.length ? tags.join(" · ") : "Job chuẩn chỉnh";
       const cty = pick(jd, ["company", "cong_ty"]) || "Bà mai se việc";
       const note = pick(jd, ["ghi chú cho ứng viên", "loi_ba_mai"]);
       const desc = pick(jd, ["description", "cong_viec"]);
@@ -444,11 +449,13 @@
         `mailto:${EMAIL_NHAN_CV}?subject=${encodeURIComponent("Ứng tuyển " + ma + " - " + vt)}`;
       document.getElementById("btn-zalo").href = `https://zalo.me/${ZALO_PHONE}`;
 
+      const chips = renderTagChips(jd);
+
       document.getElementById("app").innerHTML = `
         <div class="hero">
           <div class="badges-row">
-            <span class="badge">${ma} · ${tt}</span>
-            ${renderTagChips(jd)}
+            <span class="code-chip">${ma}</span>
+            ${chips}
           </div>
           <h1>${vt}</h1>
           <div class="meta">${cty}</div>
@@ -456,7 +463,7 @@
             <div class="pill"><small>Mức lương</small><strong>${luong}</strong></div>
             <div class="pill"><small>Thời gian</small><strong>${gio}</strong></div>
             <div class="pill"><small>Khu vực</small><strong>${kv}</strong></div>
-            <div class="pill"><small>Nhãn ưu tiên</small><strong>${tagDisplay}</strong></div>
+            <div class="pill"><small>Điểm sáng của job</small><strong>${tagDisplay}</strong></div>
           </div>
         </div>
         ${note ? `<div class="note"><strong>Lời nhắn của Bà mai:</strong> ${note}</div>` : ""}
