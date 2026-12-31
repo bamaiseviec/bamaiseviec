@@ -98,17 +98,6 @@
     .home-btn-pool { background: var(--pool-bg); color: var(--pool-ink); border: 1px solid #e7d5dc; }
     .home-btn-zalo { background: #e8f3ff; color: #0068ff; }
 
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: var(--brand);
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 10px;
-    }
-
     .hero, .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -177,6 +166,7 @@
     .grid-main { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .card h2 { margin: 0 0 10px; font-size: 16.5px; color: var(--brand); }
     .card p { margin: 0; font-size: 14.5px; line-height: 1.6; white-space: pre-line; }
+    .card strong { color: var(--brand); font-weight: 700; }
     .empty-tip { color: var(--muted); font-style: italic; }
 
     .board-head {
@@ -220,7 +210,7 @@
       border-radius: 14px;
       padding: 12px 14px;
     }
-    .job-item:hover, .job-item.active { border-color: var(--accent); background: #fff6f8; }
+    .job-item:hover { border-color: var(--accent); background: #fff6f8; }
     .job-title { font-weight: 700; font-size: 14.5px; color: var(--brand); }
     .job-sub { color: var(--muted); font-size: 12.5px; }
 
@@ -317,6 +307,18 @@
     let selectedCity = "";
     let selectedTag = "";
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatRichText(str) {
+      return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    }
+
     function pick(jd, keys) {
       for (const k of keys) {
         const val = jd[k.toLowerCase()];
@@ -358,23 +360,61 @@
       return 9;
     }
 
+    function tokenizeTitle(str) {
+      const stopWords = new Set(["nhân", "viên", "chuyên", "trưởng", "quản", "lý", "của", "cho", "và", "hoặc", "tại", "về", "jr", "sr", "senior", "junior", "intern"]);
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-zà-ỹ0-9\s]/gi, " ")
+        .split(/\s+/)
+        .filter(w => w.length >= 2 && !stopWords.has(w));
+    }
+
+    function similarityScore(job, baseJob) {
+      if (!baseJob) return 0;
+      let score = 0;
+
+      const cityA = pick(baseJob, ["thành phố", "thanh_pho"]).toLowerCase();
+      const cityB = pick(job, ["thành phố", "thanh_pho"]).toLowerCase();
+      if (cityA && cityB && cityA === cityB) score += 40;
+
+      const tokensA = new Set(tokenizeTitle(pick(baseJob, ["vị trí", "tieu_de"])));
+      const tokensB = tokenizeTitle(pick(job, ["vị trí", "tieu_de"]));
+      tokensB.forEach(w => {
+        if (tokensA.has(w)) score += 25;
+      });
+
+      const tagsA = new Set(getTags(baseJob).map(t => t.toLowerCase()));
+      const tagsB = getTags(job).map(t => t.toLowerCase());
+      tagsB.forEach(t => {
+        if (tagsA.has(t)) score += 15;
+      });
+
+      score += Math.max(0, 10 - tagWeight(job));
+      return score;
+    }
+
     function renderTagChips(jd) {
-      return getTags(jd).map(t => `<span class="tag-chip ${tagClass(t)}">${t}</span>`).join("");
+      return getTags(jd).map(t => `<span class="tag-chip ${tagClass(t)}">${escapeHtml(t)}</span>`).join("");
     }
 
     function block(title, content, cls = "") {
       const body = content
-        ? `<p>${content}</p>`
+        ? `<p>${formatRichText(content)}</p>`
         : `<p class="empty-tip">Đang cập nhật chi tiết — bấm "Nhắn Zalo Bà mai se việc" ở bên dưới để nhận JD đầy đủ nhé.</p>`;
-      return `<div class="card ${cls}"><h2>${title}</h2>${body}</div>`;
+      return `<div class="card ${cls}"><h2>${escapeHtml(title)}</h2>${body}</div>`;
     }
 
-    function getFilteredJobs() {
+    function getFilteredJobs(baseJob = null) {
       const q = searchQuery.trim().toLowerCase();
+      const baseCode = baseJob ? pick(baseJob, ["mã job", "ma_jd"]) : "";
+
       return openJobs
         .filter(j => {
+          const maRaw = pick(j, ["mã job", "ma_jd"]);
+          if (!isHomeMode && baseCode && maRaw === baseCode) return false;
+
           const city = pick(j, ["thành phố", "thanh_pho"]);
-          const ma = pick(j, ["mã job", "ma_jd"]).toLowerCase();
+          const ma = maRaw.toLowerCase();
           const vt = pick(j, ["vị trí", "tieu_de"]).toLowerCase();
           const dd = pick(j, ["địa điểm", "dia_diem"]).toLowerCase();
           const luong = pick(j, ["mức lương", "luong"]).toLowerCase();
@@ -387,21 +427,27 @@
           }
           return true;
         })
-        .sort((a, b) => tagWeight(a) - tagWeight(b));
+        .sort((a, b) => {
+          if (!isHomeMode && baseJob) {
+            const diff = similarityScore(b, baseJob) - similarityScore(a, baseJob);
+            if (diff !== 0) return diff;
+          }
+          return tagWeight(a) - tagWeight(b);
+        });
     }
 
-    function renderBoard(titleText) {
+    function renderBoard(titleText, baseJob = null) {
       const cities = [...new Set(openJobs.map(j => pick(j, ["thành phố", "thanh_pho"])).filter(Boolean))];
       const cityOptions = [`<option value="">Tất cả thành phố</option>`]
-        .concat(cities.map(c => `<option value="${c}" ${c === selectedCity ? "selected" : ""}>${c}</option>`))
+        .concat(cities.map(c => `<option value="${escapeHtml(c)}" ${c === selectedCity ? "selected" : ""}>${escapeHtml(c)}</option>`))
         .join("");
 
       const allTags = [...new Set(openJobs.flatMap(getTags))];
       const tagOptions = [`<option value="">Tất cả nhãn (Tag)</option>`]
-        .concat(allTags.map(t => `<option value="${t}" ${t === selectedTag ? "selected" : ""}>${t}</option>`))
+        .concat(allTags.map(t => `<option value="${escapeHtml(t)}" ${t === selectedTag ? "selected" : ""}>${escapeHtml(t)}</option>`))
         .join("");
 
-      const filtered = getFilteredJobs();
+      const filtered = getFilteredJobs(baseJob);
       const hasFilter = Boolean(searchQuery.trim() || selectedCity || selectedTag);
       const showLimit = isHomeMode ? 12 : 6;
       const items = (showMore || hasFilter) ? filtered : filtered.slice(0, showLimit);
@@ -412,16 +458,15 @@
             const vt = pick(j, ["vị trí", "tieu_de"]) || "Vị trí tuyển dụng";
             const luong = pick(j, ["mức lương", "luong"]) || "Thỏa thuận";
             const kv = [pick(j, ["địa điểm", "dia_diem"]), pick(j, ["thành phố", "thanh_pho"])].filter(Boolean).join(", ");
-            const active = (!isHomeMode && ma === currentId) ? "active" : "";
             const chips = renderTagChips(j);
             return `
-              <a class="job-item ${active}" href="?id=${encodeURIComponent(ma)}">
+              <a class="job-item" href="?id=${encodeURIComponent(ma)}">
                 <div class="badges-row">
-                  <span class="code-chip">${ma}</span>
+                  <span class="code-chip">${escapeHtml(ma)}</span>
                   ${chips}
                 </div>
-                <div class="job-title">${vt}</div>
-                <div class="job-sub">${kv ? kv + " · " : ""}${luong}</div>
+                <div class="job-title">${escapeHtml(vt)}</div>
+                <div class="job-sub">${kv ? escapeHtml(kv) + " · " : ""}${escapeHtml(luong)}</div>
               </a>
             `;
           }).join("")
@@ -434,7 +479,7 @@
       return `
         <div class="card span-2" id="job-board">
           <div class="board-head">
-            <h2 style="margin:0;">${titleText} (${filtered.length})</h2>
+            <h2 style="margin:0;">${escapeHtml(titleText)} (${filtered.length})</h2>
             ${toggleBtn}
           </div>
           <div class="filters">
@@ -491,28 +536,27 @@
       document.getElementById("btn-zalo").href = `https://zalo.me/${ZALO_PHONE}`;
 
       document.getElementById("app").innerHTML = `
-        <a class="back-link" href="./">← Quay lại danh sách job</a>
         <div class="hero">
           <div class="badges-row">
-            <span class="code-chip">${ma}</span>
+            <span class="code-chip">${escapeHtml(ma)}</span>
             ${renderTagChips(jd)}
           </div>
-          <h1>${vt}</h1>
-          <div class="meta">${cty}</div>
+          <h1>${escapeHtml(vt)}</h1>
+          <div class="meta">${escapeHtml(cty)}</div>
           <div class="summary">
-            <div class="pill"><small>Mức lương</small><strong>${luong}</strong></div>
-            <div class="pill"><small>Thời gian</small><strong>${gio}</strong></div>
-            <div class="pill"><small>Khu vực</small><strong>${kv}</strong></div>
-            <div class="pill"><small>Điểm sáng của job</small><strong>${tagDisplay}</strong></div>
+            <div class="pill"><small>Mức lương</small><strong>${escapeHtml(luong)}</strong></div>
+            <div class="pill"><small>Thời gian</small><strong>${escapeHtml(gio)}</strong></div>
+            <div class="pill"><small>Khu vực</small><strong>${escapeHtml(kv)}</strong></div>
+            <div class="pill"><small>Điểm sáng của job</small><strong>${escapeHtml(tagDisplay)}</strong></div>
           </div>
         </div>
-        ${note ? `<div class="note"><strong>Lời nhắn của Bà mai:</strong> ${note}</div>` : ""}
+        ${note ? `<div class="note"><strong>Lời nhắn của Bà mai:</strong> ${formatRichText(note)}</div>` : ""}
         <div class="grid-main">
           ${block("Công việc chính", desc)}
           ${block("Quyền lợi", ben)}
           ${block("Yêu cầu", req)}
           ${block("Ưu tiên ứng viên", pref)}
-          ${renderBoard("Vị trí đang tuyển khác tại Bà mai se việc")}
+          ${renderBoard("Các việc làm tương tự khác", jd)}
         </div>
       `;
     }
