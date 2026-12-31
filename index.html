@@ -20,9 +20,9 @@
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 16px 16px 92px;
+      padding: 16px 16px 96px;
     }
-    .wrap { max-width: 900px; margin: 0 auto; }
+    .wrap { max-width: 960px; margin: 0 auto; }
     .hero, .card {
       background: var(--card);
       border: 1px solid var(--line);
@@ -55,10 +55,79 @@
     .grid-main { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .card h2 { margin: 0 0 10px; font-size: 17px; }
     .card p { margin: 0; line-height: 1.6; white-space: pre-line; }
+    .empty-tip { color: var(--muted); font-style: italic; }
+
+    .board-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .input, .select {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .input { flex: 1; min-width: 200px; }
+    .select { min-width: 155px; }
+    .toggle-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .job-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .job-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .job-item:hover, .job-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .job-title { font-weight: 700; font-size: 15px; }
+    .job-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .job-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
     @media (min-width: 760px) {
       .summary { grid-template-columns: repeat(4, 1fr); }
       .grid-main { grid-template-columns: 1fr 1fr; }
       .span-2 { grid-column: 1 / -1; }
+      .job-list { grid-template-columns: repeat(2, 1fr); }
     }
     .cta-bar {
       position: fixed; left: 0; right: 0; bottom: 0;
@@ -87,6 +156,12 @@
     const EMAIL_NHAN_CV = "bamaiseviec@gmail.com";
     const ZALO_PHONE = "0708978127";
 
+    let allJobs = [];
+    let currentId = "";
+    let showAll = false;
+    let searchQuery = "";
+    let selectedCity = "";
+
     function parseCSV(text) {
       const rows = [];
       let row = [], col = "", inQuotes = false;
@@ -101,7 +176,7 @@
         } else { col += ch; }
       }
       if (col.length || row.length) { row.push(col); rows.push(row); }
-      const headers = (rows.shift() || []).map(h => h.trim());
+      const headers = (rows.shift() || []).map(h => h.trim().toLowerCase());
       return rows.filter(r => r.some(Boolean)).map(r => {
         const obj = {};
         headers.forEach((h, idx) => obj[h] = (r[idx] || "").trim());
@@ -109,20 +184,120 @@
       });
     }
 
-    function block(title, content, cls = "") {
-      return content ? `<div class="card ${cls}"><h2>${title}</h2><p>${content}</p></div>` : "";
+    function pick(jd, keys) {
+      for (const k of keys) {
+        const val = jd[k.toLowerCase()];
+        if (val) return val;
+      }
+      return "";
     }
 
-    async function init() {
-      const id = (new URLSearchParams(location.search).get("id") || "").trim();
-      const res = await fetch(CSV_URL);
-      const data = parseCSV(await res.text());
-      const jd = data.find(x => x["Mã job"] === id) || data.find(x => x["Hiện trạng"] === "Đang tuyển") || data[0];
-      if (!jd) { document.getElementById("app").textContent = "Chưa có dữ liệu job."; return; }
+    function block(title, content, cls = "") {
+      const body = content
+        ? `<p>${content}</p>`
+        : `<p class="empty-tip">Đang cập nhật chi tiết — bấm "Nhắn Zalo Bà mai" ở bên dưới để nhận JD đầy đủ nhé.</p>`;
+      return `<div class="card ${cls}"><h2>${title}</h2>${body}</div>`;
+    }
 
-      const ma = jd["Mã job"] || "JD";
-      const vt = jd["Vị trí"] || "Vị trí tuyển dụng";
-      const kv = [jd["Địa điểm"], jd["Thành phố"]].filter(Boolean).join(", ") || "-";
+    function getFilteredJobs() {
+      const q = searchQuery.trim().toLowerCase();
+      return allJobs.filter(j => {
+        const tt = pick(j, ["hiện trạng", "trang_thai"]).toLowerCase();
+        const city = pick(j, ["thành phố", "thanh_pho"]);
+        const ma = pick(j, ["mã job", "ma_jd"]).toLowerCase();
+        const vt = pick(j, ["vị trí", "tieu_de"]).toLowerCase();
+        const dd = pick(j, ["địa điểm", "dia_diem"]).toLowerCase();
+        const luong = pick(j, ["mức lương", "luong"]).toLowerCase();
+
+        if (!showAll && !tt.includes("đang tuyển")) return false;
+        if (selectedCity && city !== selectedCity) return false;
+        if (q && !(ma.includes(q) || vt.includes(q) || city.toLowerCase().includes(q) || dd.includes(q) || luong.includes(q))) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    function renderBoard() {
+      const cities = [...new Set(
+        allJobs.map(j => pick(j, ["thành phố", "thanh_pho"])).filter(Boolean)
+      )];
+      const cityOptions = [`<option value="">Tất cả thành phố</option>`]
+        .concat(cities.map(c => `<option value="${c}" ${c === selectedCity ? "selected" : ""}>${c}</option>`))
+        .join("");
+
+      const items = getFilteredJobs();
+      const htmlItems = items.length
+        ? items.map(j => {
+            const ma = pick(j, ["mã job", "ma_jd"]) || "JD";
+            const vt = pick(j, ["vị trí", "tieu_de"]) || "Vị trí tuyển dụng";
+            const luong = pick(j, ["mức lương", "luong"]) || "Thỏa thuận";
+            const kv = [pick(j, ["địa điểm", "dia_diem"]), pick(j, ["thành phố", "thanh_pho"])].filter(Boolean).join(", ");
+            const tt = pick(j, ["hiện trạng", "trang_thai"]) || "Đang tuyển";
+            const active = ma === currentId ? "active" : "";
+            return `
+              <a class="job-item ${active}" href="?id=${encodeURIComponent(ma)}">
+                <div>
+                  <div class="job-title">${vt}</div>
+                  <div class="job-sub">${ma}${kv ? " · " + kv : ""}${luong ? " · " + luong : ""}</div>
+                </div>
+                <span class="job-tag">${tt}</span>
+              </a>
+            `;
+          }).join("")
+        : `<p class="empty-tip">Không tìm thấy vị trí phù hợp với bộ lọc hiện tại.</p>`;
+
+      return `
+        <div class="card span-2">
+          <div class="board-head">
+            <h2 style="margin:0;">Các vị trí khác tại Bà mai se việc (${items.length})</h2>
+            <button class="toggle-btn" type="button" onclick="toggleBoard()">
+              ${showAll ? "Chỉ hiện Đang tuyển" : "Xem tất cả (" + allJobs.length + ")"}
+            </button>
+          </div>
+          <div class="filters">
+            <input
+              id="job-search"
+              class="input"
+              type="search"
+              placeholder="Tìm theo mã job, chức danh, quận/huyện, mức lương..."
+              oninput="handleSearch(this.value)"
+            />
+            <select class="select" onchange="handleCity(this.value)">
+              ${cityOptions}
+            </select>
+          </div>
+          <div class="job-list">${htmlItems}</div>
+        </div>
+      `;
+    }
+
+    function renderPage() {
+      const jd = allJobs.find(x => pick(x, ["mã job", "ma_jd"]) === currentId)
+        || allJobs.find(x => pick(x, ["hiện trạng", "trang_thai"]).toLowerCase().includes("đang tuyển"))
+        || allJobs[0];
+
+      if (!jd) {
+        document.getElementById("app").textContent = "Chưa có dữ liệu job.";
+        return;
+      }
+
+      const ma = pick(jd, ["mã job", "ma_jd"]) || "JD";
+      currentId = ma;
+      const vt = pick(jd, ["vị trí", "tieu_de"]) || "Vị trí tuyển dụng";
+      const tt = pick(jd, ["hiện trạng", "trang_thai"]) || "Đang tuyển";
+      const luong = pick(jd, ["mức lương", "luong"]) || "Thỏa thuận";
+      const gio = pick(jd, ["thời gian làm việc", "gio_lam"]) || "Trao đổi khi PV";
+      const kv = [pick(jd, ["địa điểm", "dia_diem"]), pick(jd, ["thành phố", "thanh_pho"])].filter(Boolean).join(", ") || "-";
+      const cty = pick(jd, ["company", "cong_ty"]) || "Bà mai se việc";
+      const note = pick(jd, ["ghi chú cho ứng viên", "loi_ba_mai"]);
+      const desc = pick(jd, ["description", "cong_viec"]);
+      const req = pick(jd, ["requirements", "yeu_cau"]);
+      const ben = pick(jd, ["benefits", "quyen_loi"]);
+
+      const activeElement = document.activeElement;
+      const hadSearchFocus = activeElement && activeElement.id === "job-search";
+      const caretPos = hadSearchFocus ? activeElement.selectionStart : null;
 
       document.title = `${ma} - ${vt} | Bà mai se việc`;
       document.getElementById("btn-email").href =
@@ -131,24 +306,57 @@
 
       document.getElementById("app").innerHTML = `
         <div class="hero">
-          <span class="badge">${ma} · ${jd["Hiện trạng"] || "Đang tuyển"}</span>
+          <span class="badge">${ma} · ${tt}</span>
           <h1>${vt}</h1>
-          <div class="meta">${jd["Company"] || "Bà mai se việc"}</div>
+          <div class="meta">${cty}</div>
           <div class="summary">
-            <div class="pill"><small>Mức lương</small><strong>${jd["Mức lương"] || "Thỏa thuận"}</strong></div>
-            <div class="pill"><small>Thời gian</small><strong>${jd["Thời gian làm việc"] || "Trao đổi khi PV"}</strong></div>
+            <div class="pill"><small>Mức lương</small><strong>${luong}</strong></div>
+            <div class="pill"><small>Thời gian</small><strong>${gio}</strong></div>
             <div class="pill"><small>Khu vực</small><strong>${kv}</strong></div>
             <div class="pill"><small>Mã tin</small><strong>${ma}</strong></div>
           </div>
         </div>
-        ${jd["Ghi chú cho ứng viên"] ? `<div class="note"><strong>Lời nhắn của Bà mai:</strong> ${jd["Ghi chú cho ứng viên"]}</div>` : ""}
+        ${note ? `<div class="note"><strong>Lời nhắn của Bà mai:</strong> ${note}</div>` : ""}
         <div class="grid-main">
-          ${block("Công việc chính", jd["Description"], "span-2")}
-          ${block("Yêu cầu", jd["Requirements"])}
-          ${block("Quyền lợi", jd["Benefits"])}
+          ${block("Công việc chính", desc, "span-2")}
+          ${block("Yêu cầu", req)}
+          ${block("Quyền lợi", ben)}
+          ${renderBoard()}
         </div>
       `;
+
+      const input = document.getElementById("job-search");
+      if (input) {
+        input.value = searchQuery;
+        if (hadSearchFocus) {
+          input.focus();
+          if (caretPos !== null) input.setSelectionRange(caretPos, caretPos);
+        }
+      }
     }
+
+    window.toggleBoard = function() {
+      showAll = !showAll;
+      renderPage();
+    };
+
+    window.handleSearch = function(val) {
+      searchQuery = val;
+      renderPage();
+    };
+
+    window.handleCity = function(val) {
+      selectedCity = val;
+      renderPage();
+    };
+
+    async function init() {
+      currentId = (new URLSearchParams(location.search).get("id") || "").trim();
+      const res = await fetch(CSV_URL);
+      allJobs = parseCSV(await res.text());
+      renderPage();
+    }
+
     init().catch(() => {
       document.getElementById("app").textContent = "Không đọc được Sheet. Kiểm tra lại link CSV của tab Web_Public nhé.";
     });
