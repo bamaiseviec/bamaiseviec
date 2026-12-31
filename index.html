@@ -19,7 +19,7 @@ body{
              radial-gradient(ellipse at 95% 8%,#fff0c9 0,transparent 30%),
              radial-gradient(ellipse at 90% 85%,#f7e9ff 0,transparent 32%),var(--cream);
 }
-.wrap{width:min(1160px,100%);margin:auto}
+.wrap{width:min(1160px,100%);margin:0 auto}
 
 /* Header & Nav */
 .topbar{
@@ -111,11 +111,15 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
 .bamai-sign{font-size:12.5px;font-style:italic;font-weight:700;color:var(--pink)}
 
 /* Companies & About */
-.companies{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.companies{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:18px;width:100%}
 .company{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:.18s}
 .company:hover{transform:translateY(-2px);border-color:#ef9fbc}
 .company h3{margin:0 0 6px;font-size:15.5px;color:var(--navy)}
 .company-num{margin-top:10px;font-size:12px;font-weight:850;color:var(--pink)}
+.company-empty{
+  grid-column:1/-1;background:#fbfafc;border:1px dashed #e2dce8;border-radius:18px;
+  padding:20px;color:var(--muted);font-size:13px;line-height:1.6;
+}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
 .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
@@ -126,15 +130,20 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
 .footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:18px 4px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 .footer a{color:var(--navy);text-decoration:none;font-weight:700;margin-left:14px}
 
-.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;justify-content:center;gap:9px;padding:10px 14px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(12px)}
-.cta{min-width:170px;text-decoration:none;padding:11px 14px;border-radius:12px;font-size:12px;font-weight:800;text-align:center}
+.cta-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:99;
+  display:flex;justify-content:center;align-items:center;gap:9px;
+  padding:10px 16px;background:rgba(255,255,255,.96);
+  border-top:1px solid var(--line);backdrop-filter:blur(12px);
+}
+.cta{min-width:170px;text-decoration:none;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:800;text-align:center}
 .cta-mail{background:var(--pink);color:#fff}
 .cta-zalo{background:#eaf3ff;color:#1767b6}
 .cta-pool{background:var(--mint);color:#21675d;border:1px solid #d0eee4}
 
 .bottom-nav{display:none}
 
-@media(max-width:860px){.filters{grid-template-columns:1fr 1fr}.companies{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.filters{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
   body{padding:12px 12px 172px}
   .topbar{top:6px;padding:12px 16px;border-radius:18px}
@@ -211,14 +220,22 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
       const s = pick(jd, ["hiện trạng","trang_thai"]).toLowerCase();
       return s && !/closed|đã đóng|ngừng/.test(s) && s.includes("đang tuyển");
     };
+
     const isHeadhunt = jd => {
-      const m = pick(jd, ["xác thực dữ liệu","xac_thuc_du_lieu","loai_tuyen"]).toLowerCase();
-      if (m.includes("mass")) return false;
-      return true; // Headhunt hoặc để trống -> bảo mật
+      let raw = pick(jd, ["xác thực dữ liệu","xac_thuc_du_lieu","loai_tuyen","loại tuyển"]);
+      if (!raw) {
+        const foundKey = Object.keys(jd || {}).find(k => /xac.?thuc|loai.?tuyen|mass|headhunt/i.test(k));
+        if (foundKey) raw = String(jd[foundKey] || "");
+      }
+      const m = String(raw || "").trim().toLowerCase();
+      if (m === "mass" || m.includes("mass") || m.includes("công khai")) return false;
+      return true; // Headhunt hoặc trống -> bảo mật
     };
+
     const companyName = jd => isHeadhunt(jd)
       ? (pick(jd, ["ten_hien_thi_cty","tên hiển thị cty"]) || "Đối tác bảo mật của Bà mai")
-      : (pick(jd, ["company","cong_ty"]) || "Bà mai se việc");
+      : (pick(jd, ["company","cong_ty","công ty"]) || "Bà mai se việc");
+
     const expText = jd => pick(jd, ["kinh nghiệm","kinh_nghiem","experience"]) || "Trao đổi khi PV";
     const tagsOf = jd => (pick(jd, ["tag","tags","nhan"]) || jd._colH || "").split(/[,;|]/).map(t=>t.trim()).filter(Boolean);
 
@@ -271,7 +288,7 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
       const limit = exclude ? 4 : 12;
       const items = (state.more || hasFilter) ? list : list.slice(0, limit);
 
-      const sel = (opts, cur, placeholder, fn) => `<select class="select" onchange="${fn}(this.value)"><option value="">${placeholder}</option>${opts.map(o=>`<option value="${esc(o)}" ${o===cur?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+      const sel = (opts, cur, placeholder, key) => `<select class="select" onchange="setFilter('${key}',this.value)"><option value="">${placeholder}</option>${opts.map(o=>`<option value="${esc(o)}" ${o===cur?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
 
       return `
         <div class="card span-2">
@@ -282,9 +299,9 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
           ${state.company ? `<div class="chip-bar">Đang lọc công ty: <strong>${esc(state.company)}</strong> <button class="chip-clear" onclick="state.company='';render()">Xóa lọc ×</button></div>` : ""}
           <div class="filters">
             <input id="q-input" class="input" type="search" placeholder="Tìm mã job, vị trí, công ty, khu vực..." oninput="state.q=this.value;render(true)" />
-            ${sel(cities, state.city, "Tất cả thành phố", "setFilter('city',")}
-            ${sel(exps, state.exp, "Tất cả kinh nghiệm", "setFilter('exp',")}
-            ${sel(tags, state.tag, "Tất cả nhãn (Tag)", "setFilter('tag',")}
+            ${sel(cities, state.city, "Tất cả thành phố", "city")}
+            ${sel(exps, state.exp, "Tất cả kinh nghiệm", "exp")}
+            ${sel(tags, state.tag, "Tất cả nhãn (Tag)", "tag")}
           </div>
           <div class="jobs">${items.length ? items.map(jobCard).join("") : `<p class="muted">Chưa có vị trí khớp bộ lọc — gửi CV vào sổ Bà mai nhé.</p>`}</div>
         </div>`;
@@ -327,7 +344,9 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
         </div>`).join("");
       return `
         <div class="board-top"><div><span class="mini">PARTNERS & EMPLOYERS</span><h2 style="margin:4px 0">Doanh nghiệp đang tuyển dụng</h2><p class="muted">Đối tác Mass công khai tên. Ngoài ra còn <strong>${anon}</strong> vị trí Headhunt bảo mật tại mục Việc ngon.</p></div></div>
-        <div class="companies">${cards || `<p class="muted">Đang cập nhật danh sách công ty...</p>`}</div>
+        <div class="companies">
+          ${cards || `<div class="company-empty">Hiện chưa có job nào được đánh dấu <strong>Mass</strong> (công khai tên công ty) trả về từ Sheet. Bạn kiểm tra cột <strong>Xác thực dữ liệu</strong> trên Google Sheet và đảm bảo <code>WebApp.gs</code> có trả cột này ra JSON nhé.</div>`}
+        </div>
         <div class="panel" style="background:linear-gradient(110deg,#fff0f5,#f0eaff 58%,#e7f8f2)">
           <span class="mini">FOR EMPLOYERS</span><h2>Tuyển đúng người. Nhẹ gánh tuyển dụng.</h2>
           <p class="lead">Phí dịch vụ trao đổi theo kết quả tuyển dụng thành công.</p>
@@ -356,7 +375,10 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
       const ma = pick(jd,["mã job","ma_jd"]) || "JD";
       const vt = pick(jd,["vị trí","tieu_de"]) || "Vị trí tuyển dụng";
       const pref = pick(jd,["preferred","ưu tiên","uu_tien"]);
-      const note = pick(jd,["ghi chú cho ứng viên","loi_ba_mai"]);
+      const note = pick(jd,[
+        "ghi chú cho ứng viên","loi_ba_mai","lời nhắn từ bà mai",
+        "lời nhắn của bà mai","bà mai nhắn bạn","ghi chú","note"
+      ]);
       const box = (t, c, cls="", hide=false) => (!c && hide) ? "" : `<div class="card ${cls}"><h2>${esc(t)}</h2><p>${c ? rich(c) : "Đang cập nhật — nhắn Zalo Bà mai để nhận JD đầy đủ."}</p></div>`;
 
       document.title = `${ma} - ${vt} | Bà mai se việc`;
@@ -381,7 +403,11 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
           ${box("Yêu cầu", pick(jd,["requirements","yeu_cau"]), pref?"":"span-2")}
           ${box("Ưu tiên ứng viên", pref, "", true)}
         </div>
-        ${note ? `<div class="bamai-note"><h3>Lời nhắn từ bà mai</h3><p>${rich(note)}</p><div class="bamai-sign">Thân gửi, Bà mai ❤️</div></div>` : ""}
+        <div class="bamai-note">
+          <h3>Lời nhắn từ bà mai</h3>
+          <p>${note ? rich(note) : "Nếu bạn thấy mình phù hợp phần lớn yêu cầu trên, cứ gửi CV hoặc nhắn Zalo để Bà mai tư vấn kỹ hơn trước khi ứng tuyển nhé."}</p>
+          <div class="bamai-sign">Thân gửi, Bà mai ❤️</div>
+        </div>
         ${boardHtml("Các việc làm tương tự khác", ma)}`;
     }
 
