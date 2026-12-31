@@ -397,8 +397,10 @@
       return getTags(jd).map(t => `<span class="tag-chip ${tagClass(t)}">${escapeHtml(t)}</span>`).join("");
     }
 
-    function block(title, content, cls = "") {
-      const body = content
+    function block(title, content, cls = "", hideIfEmpty = false) {
+      const hasContent = Boolean(String(content || "").trim());
+      if (!hasContent && hideIfEmpty) return "";
+      const body = hasContent
         ? `<p>${formatRichText(content)}</p>`
         : `<p class="empty-tip">Đang cập nhật chi tiết — bấm "Nhắn Zalo Bà mai se việc" ở bên dưới để nhận JD đầy đủ nhé.</p>`;
       return `<div class="card ${cls}"><h2>${escapeHtml(title)}</h2>${body}</div>`;
@@ -529,6 +531,7 @@
       const ben = pick(jd, ["benefits", "quyen_loi"]);
       const req = pick(jd, ["requirements", "yeu_cau"]);
       const pref = pick(jd, ["preferred", "ưu tiên", "uu_tien"]);
+      const hasPref = Boolean(String(pref || "").trim());
 
       document.title = `${ma} - ${vt} | Bà mai se việc`;
       document.getElementById("btn-email").href =
@@ -554,8 +557,8 @@
         <div class="grid-main">
           ${block("Công việc chính", desc)}
           ${block("Quyền lợi", ben)}
-          ${block("Yêu cầu", req)}
-          ${block("Ưu tiên ứng viên", pref)}
+          ${block("Yêu cầu", req, hasPref ? "" : "span-2")}
+          ${block("Ưu tiên ứng viên", pref, "", true)}
           ${renderBoard("Các việc làm tương tự khác", jd)}
         </div>
       `;
