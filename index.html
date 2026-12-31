@@ -8,53 +8,98 @@
     :root {
       --bg: #fdf7f2;
       --card: #ffffff;
-      --ink: #2b2623;
-      --muted: #6e6259;
+      --ink: #242029;
+      --muted: #665f70;
+      --brand: #26367a;
       --accent: #c96b7a;
       --accent-soft: #fae8ec;
-      --line: #efe4da;
+      --live-bg: #dcfce7;
+      --live-ink: #15803d;
+      --line: #ece2d9;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; min-width: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding: 16px 16px 96px;
+      padding: 12px 12px 92px;
+      overflow-wrap: anywhere;
     }
-    .wrap { max-width: 960px; margin: 0 auto; }
+    .wrap { max-width: 960px; margin: 0 auto; width: 100%; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+    .logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      overflow: hidden;
+      flex: 0 0 46px;
+      border: 2px solid #f2d5dc;
+      background: linear-gradient(135deg, #fde8ef, #fff7d6, #dcfce7);
+      display: grid;
+      place-items: center;
+    }
+    .logo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-name { font-weight: 800; font-size: 16px; color: var(--brand); line-height: 1.15; }
+    .brand-tag { font-size: 12px; color: var(--muted); }
+
     .hero, .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      width: 100%;
     }
     .badge {
       display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--live-bg);
+      color: var(--live-ink);
       font-weight: 700;
-      font-size: 13px;
-      padding: 4px 10px;
+      font-size: 12.5px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
-    h1 { margin: 10px 0 6px; font-size: 24px; line-height: 1.25; }
-    .meta { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
-    .summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .pill { background: var(--bg); border-radius: 14px; padding: 12px; }
-    .pill small { display: block; color: var(--muted); font-size: 12px; }
-    .pill strong { font-size: 15px; }
+    h1 { margin: 10px 0 6px; font-size: 21px; line-height: 1.25; color: var(--brand); }
+    .meta { color: var(--muted); font-size: 14px; line-height: 1.45; margin-bottom: 14px; }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .pill {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+    .pill small { display: block; color: var(--muted); font-size: 11.5px; margin-bottom: 2px; }
+    .pill strong { font-size: 14px; line-height: 1.35; display: block; }
+
     .note {
       background: var(--accent-soft);
       border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.5;
     }
-    .grid-main { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .card h2 { margin: 0 0 10px; font-size: 17px; }
-    .card p { margin: 0; line-height: 1.6; white-space: pre-line; }
+    .grid-main { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .card h2 { margin: 0 0 10px; font-size: 16.5px; color: var(--brand); }
+    .card p { margin: 0; font-size: 14.5px; line-height: 1.6; white-space: pre-line; }
     .empty-tip { color: var(--muted); font-style: italic; }
 
     .board-head {
@@ -62,15 +107,10 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .input, .select {
       border: 1px solid var(--line);
       background: var(--bg);
@@ -79,30 +119,23 @@
       padding: 9px 12px;
       font-size: 14px;
       font-family: inherit;
+      width: 100%;
     }
-    .input { flex: 1; min-width: 200px; }
-    .select { min-width: 155px; }
     .toggle-btn {
       border: 1px solid var(--line);
       background: var(--bg);
       color: var(--ink);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
-    .job-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
+    .job-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .job-item {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      gap: 6px;
       text-decoration: none;
       color: var(--ink);
       background: var(--bg);
@@ -110,45 +143,75 @@
       border-radius: 14px;
       padding: 12px 14px;
     }
-    .job-item:hover, .job-item.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .job-title { font-weight: 700; font-size: 15px; }
-    .job-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .job-item:hover, .job-item.active { border-color: var(--live-ink); background: #f3fdf6; }
+    .job-title { font-weight: 700; font-size: 14.5px; color: var(--brand); }
+    .job-sub { color: var(--muted); font-size: 12.5px; }
     .job-tag {
-      font-size: 12px;
+      align-self: flex-start;
+      font-size: 11.5px;
       font-weight: 700;
-      color: var(--accent);
-      white-space: nowrap;
+      background: var(--live-bg);
+      color: var(--live-ink);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
-    @media (min-width: 760px) {
+    @media (min-width: 640px) {
+      body { padding: 18px 18px 96px; }
+      .summary { grid-template-columns: repeat(2, 1fr); }
+      .filters { flex-wrap: nowrap; }
+      .select { width: 210px; flex: 0 0 auto; }
+    }
+    @media (min-width: 820px) {
       .summary { grid-template-columns: repeat(4, 1fr); }
       .grid-main { grid-template-columns: 1fr 1fr; }
       .span-2 { grid-column: 1 / -1; }
       .job-list { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: 24px; }
     }
+
     .cta-bar {
       position: fixed; left: 0; right: 0; bottom: 0;
-      background: rgba(255,255,255,0.96);
+      background: rgba(255,255,255,0.97);
       border-top: 1px solid var(--line);
-      padding: 10px 14px;
-      display: flex; gap: 10px; justify-content: center;
+      padding: 10px 12px;
+      display: flex; gap: 8px; justify-content: center;
+      z-index: 20;
     }
     .btn {
-      text-decoration: none; padding: 12px 16px; border-radius: 12px;
-      font-weight: 700; font-size: 14px; text-align: center; flex: 1; max-width: 240px;
+      text-decoration: none;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-align: center;
+      flex: 1;
+      max-width: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-zalo { background: #e8f3ff; color: #0068ff; }
   </style>
 </head>
 <body>
-  <div class="wrap" id="app">Đang tải thông tin vị trí...</div>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="logo-box">
+        <img src="logo.png" alt="Logo Bà mai se việc" onerror="this.style.display='none'; this.parentNode.textContent='💗';" />
+      </div>
+      <div>
+        <div class="brand-name">Bà mai se việc</div>
+        <div class="brand-tag">Mai mối · Người giỏi × Việc ngon</div>
+      </div>
+    </header>
+    <div id="app">Đang tải thông tin vị trí...</div>
+  </div>
+
   <div class="cta-bar">
     <a class="btn btn-primary" id="btn-email" href="mailto:bamaiseviec@gmail.com">Gửi CV / Email</a>
-    <a class="btn btn-zalo" id="btn-zalo" href="https://zalo.me/0708978127" target="_blank" rel="noopener">Nhắn Zalo Bà mai</a>
+    <a class="btn btn-zalo" id="btn-zalo" href="https://zalo.me/0708978127" target="_blank" rel="noopener">Nhắn Zalo Bà mai se việc</a>
   </div>
 
   <script>
@@ -192,24 +255,27 @@
       return "";
     }
 
+    function isOpenJob(jd) {
+      return pick(jd, ["hiện trạng", "trang_thai"]).toLowerCase().includes("đang tuyển");
+    }
+
     function block(title, content, cls = "") {
       const body = content
         ? `<p>${content}</p>`
-        : `<p class="empty-tip">Đang cập nhật chi tiết — bấm "Nhắn Zalo Bà mai" ở bên dưới để nhận JD đầy đủ nhé.</p>`;
+        : `<p class="empty-tip">Đang cập nhật chi tiết — bấm "Nhắn Zalo Bà mai se việc" ở bên dưới để nhận JD đầy đủ nhé.</p>`;
       return `<div class="card ${cls}"><h2>${title}</h2>${body}</div>`;
     }
 
     function getFilteredJobs() {
       const q = searchQuery.trim().toLowerCase();
       return allJobs.filter(j => {
-        const tt = pick(j, ["hiện trạng", "trang_thai"]).toLowerCase();
         const city = pick(j, ["thành phố", "thanh_pho"]);
         const ma = pick(j, ["mã job", "ma_jd"]).toLowerCase();
         const vt = pick(j, ["vị trí", "tieu_de"]).toLowerCase();
         const dd = pick(j, ["địa điểm", "dia_diem"]).toLowerCase();
         const luong = pick(j, ["mức lương", "luong"]).toLowerCase();
 
-        if (!showAll && !tt.includes("đang tuyển")) return false;
+        if (!showAll && !isOpenJob(j)) return false;
         if (selectedCity && city !== selectedCity) return false;
         if (q && !(ma.includes(q) || vt.includes(q) || city.toLowerCase().includes(q) || dd.includes(q) || luong.includes(q))) {
           return false;
@@ -219,9 +285,8 @@
     }
 
     function renderBoard() {
-      const cities = [...new Set(
-        allJobs.map(j => pick(j, ["thành phố", "thanh_pho"])).filter(Boolean)
-      )];
+      const pool = showAll ? allJobs : allJobs.filter(isOpenJob);
+      const cities = [...new Set(pool.map(j => pick(j, ["thành phố", "thanh_pho"])).filter(Boolean))];
       const cityOptions = [`<option value="">Tất cả thành phố</option>`]
         .concat(cities.map(c => `<option value="${c}" ${c === selectedCity ? "selected" : ""}>${c}</option>`))
         .join("");
@@ -237,35 +302,25 @@
             const active = ma === currentId ? "active" : "";
             return `
               <a class="job-item ${active}" href="?id=${encodeURIComponent(ma)}">
-                <div>
-                  <div class="job-title">${vt}</div>
-                  <div class="job-sub">${ma}${kv ? " · " + kv : ""}${luong ? " · " + luong : ""}</div>
-                </div>
                 <span class="job-tag">${tt}</span>
+                <div class="job-title">${vt}</div>
+                <div class="job-sub">${ma}${kv ? " · " + kv : ""}${luong ? " · " + luong : ""}</div>
               </a>
             `;
           }).join("")
-        : `<p class="empty-tip">Không tìm thấy vị trí phù hợp với bộ lọc hiện tại.</p>`;
+        : `<p class="empty-tip">Không tìm thấy vị trí đang tuyển phù hợp.</p>`;
 
       return `
         <div class="card span-2">
           <div class="board-head">
-            <h2 style="margin:0;">Các vị trí khác tại Bà mai se việc (${items.length})</h2>
+            <h2 style="margin:0;">Vị trí đang tuyển tại Bà mai se việc (${items.length})</h2>
             <button class="toggle-btn" type="button" onclick="toggleBoard()">
               ${showAll ? "Chỉ hiện Đang tuyển" : "Xem tất cả (" + allJobs.length + ")"}
             </button>
           </div>
           <div class="filters">
-            <input
-              id="job-search"
-              class="input"
-              type="search"
-              placeholder="Tìm theo mã job, chức danh, quận/huyện, mức lương..."
-              oninput="handleSearch(this.value)"
-            />
-            <select class="select" onchange="handleCity(this.value)">
-              ${cityOptions}
-            </select>
+            <input id="job-search" class="input" type="search" placeholder="Tìm mã job, chức danh, khu vực, lương..." oninput="handleSearch(this.value)" />
+            <select class="select" onchange="handleCity(this.value)">${cityOptions}</select>
           </div>
           <div class="job-list">${htmlItems}</div>
         </div>
@@ -273,8 +328,9 @@
     }
 
     function renderPage() {
+      const openJobs = allJobs.filter(isOpenJob);
       const jd = allJobs.find(x => pick(x, ["mã job", "ma_jd"]) === currentId)
-        || allJobs.find(x => pick(x, ["hiện trạng", "trang_thai"]).toLowerCase().includes("đang tuyển"))
+        || openJobs[0]
         || allJobs[0];
 
       if (!jd) {
@@ -289,15 +345,16 @@
       const luong = pick(jd, ["mức lương", "luong"]) || "Thỏa thuận";
       const gio = pick(jd, ["thời gian làm việc", "gio_lam"]) || "Trao đổi khi PV";
       const kv = [pick(jd, ["địa điểm", "dia_diem"]), pick(jd, ["thành phố", "thanh_pho"])].filter(Boolean).join(", ") || "-";
+      const hinhThuc = pick(jd, ["nhóm việc", "hình thức", "loại hình"]) || "Headhunter / Toàn thời gian";
       const cty = pick(jd, ["company", "cong_ty"]) || "Bà mai se việc";
       const note = pick(jd, ["ghi chú cho ứng viên", "loi_ba_mai"]);
       const desc = pick(jd, ["description", "cong_viec"]);
       const req = pick(jd, ["requirements", "yeu_cau"]);
       const ben = pick(jd, ["benefits", "quyen_loi"]);
 
-      const activeElement = document.activeElement;
-      const hadSearchFocus = activeElement && activeElement.id === "job-search";
-      const caretPos = hadSearchFocus ? activeElement.selectionStart : null;
+      const activeEl = document.activeElement;
+      const hadSearchFocus = activeEl && activeEl.id === "job-search";
+      const caretPos = hadSearchFocus ? activeEl.selectionStart : null;
 
       document.title = `${ma} - ${vt} | Bà mai se việc`;
       document.getElementById("btn-email").href =
@@ -313,7 +370,7 @@
             <div class="pill"><small>Mức lương</small><strong>${luong}</strong></div>
             <div class="pill"><small>Thời gian</small><strong>${gio}</strong></div>
             <div class="pill"><small>Khu vực</small><strong>${kv}</strong></div>
-            <div class="pill"><small>Mã tin</small><strong>${ma}</strong></div>
+            <div class="pill"><small>Hình thức</small><strong>${hinhThuc}</strong></div>
           </div>
         </div>
         ${note ? `<div class="note"><strong>Lời nhắn của Bà mai:</strong> ${note}</div>` : ""}
@@ -335,20 +392,9 @@
       }
     }
 
-    window.toggleBoard = function() {
-      showAll = !showAll;
-      renderPage();
-    };
-
-    window.handleSearch = function(val) {
-      searchQuery = val;
-      renderPage();
-    };
-
-    window.handleCity = function(val) {
-      selectedCity = val;
-      renderPage();
-    };
+    window.toggleBoard = function() { showAll = !showAll; renderPage(); };
+    window.handleSearch = function(val) { searchQuery = val; renderPage(); };
+    window.handleCity = function(val) { selectedCity = val; renderPage(); };
 
     async function init() {
       currentId = (new URLSearchParams(location.search).get("id") || "").trim();
@@ -363,3 +409,4 @@
   </script>
 </body>
 </html>
+```[cite: 4, 5]
