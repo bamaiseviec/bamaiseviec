@@ -6,8 +6,7 @@
   <title>Bà mai se việc — Chi tiết JD</title>
   <style>
     :root {
-      --bg: #fdf7f2;
-      --card: #ffffff;
+      --card: rgba(255, 255, 255, 0.94);
       --ink: #242029;
       --muted: #665f70;
       --brand: #26367a;
@@ -24,7 +23,12 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(186, 230, 253, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(254, 240, 138, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(251, 207, 232, 0.45) 0%, transparent 50%),
+        linear-gradient(160deg, #f3fbff 0%, #fffaf2 52%, #fff5f8 100%);
+      background-attachment: fixed;
       color: var(--ink);
       padding: 14px 12px 132px;
       overflow-wrap: anywhere;
@@ -42,14 +46,15 @@
       border-radius: 22px;
       padding: 18px 16px;
       margin-bottom: 12px;
+      backdrop-filter: blur(6px);
     }
     .logo-box {
-      width: 74px;
-      height: 74px;
+      width: 78px;
+      height: 78px;
       border-radius: 999px;
       overflow: hidden;
       border: 3px solid #f2d5dc;
-      background: linear-gradient(135deg, #fde8ef, #fff7d6, #dcfce7);
+      background: linear-gradient(135deg, #e0f2fe, #fef9c3, #fce7f3);
       display: grid;
       place-items: center;
       box-shadow: 0 6px 18px rgba(38, 54, 122, 0.08);
@@ -66,25 +71,42 @@
       margin-bottom: 12px;
       width: 100%;
     }
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
     .badge {
       display: inline-block;
       background: var(--live-bg);
       color: var(--live-ink);
       font-weight: 700;
-      font-size: 12.5px;
-      padding: 5px 11px;
+      font-size: 12px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
+    .tag-chip {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tag-moi { background: #ccfbf1; color: #0f766e; }
+    .tag-gap { background: #ffedd5; color: #c2410c; }
+    .tag-sll { background: #e0f2fe; color: #0369a1; }
+    .tag-fresher { background: #f3e8ff; color: #7e22ce; }
+    .tag-luong { background: #fef3c7; color: #b45309; }
+    .tag-default { background: #f1f5f9; color: #334155; }
+
     h1 { margin: 10px 0 6px; font-size: 21px; line-height: 1.25; color: var(--brand); }
     .meta { color: var(--muted); font-size: 14px; line-height: 1.45; margin-bottom: 14px; }
 
-    .summary {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
+    .summary { display: grid; grid-template-columns: 1fr; gap: 8px; }
     .pill {
-      background: var(--bg);
+      background: #fdf9f5;
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 11px 12px;
@@ -117,7 +139,7 @@
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .input, .select {
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: #fdf9f5;
       color: var(--ink);
       border-radius: 12px;
       padding: 9px 12px;
@@ -142,7 +164,7 @@
       gap: 6px;
       text-decoration: none;
       color: var(--ink);
-      background: var(--bg);
+      background: #fdf9f5;
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 12px 14px;
@@ -150,22 +172,13 @@
     .job-item:hover, .job-item.active { border-color: var(--live-ink); background: #f3fdf6; }
     .job-title { font-weight: 700; font-size: 14.5px; color: var(--brand); }
     .job-sub { color: var(--muted); font-size: 12.5px; }
-    .job-tag {
-      align-self: flex-start;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--live-bg);
-      color: var(--live-ink);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
 
     @media (min-width: 640px) {
       body { padding: 18px 18px 118px; }
-      .logo-box { width: 84px; height: 84px; }
+      .logo-box { width: 88px; height: 88px; }
       .summary { grid-template-columns: repeat(2, 1fr); }
       .filters { flex-wrap: nowrap; }
-      .select { width: 210px; flex: 0 0 auto; }
+      .select { width: 175px; flex: 0 0 auto; }
     }
     @media (min-width: 820px) {
       .summary { grid-template-columns: repeat(4, 1fr); }
@@ -177,7 +190,7 @@
 
     .cta-bar {
       position: fixed; left: 0; right: 0; bottom: 0;
-      background: rgba(255,255,255,0.98);
+      background: rgba(255,255,255,0.97);
       border-top: 1px solid var(--line);
       padding: 10px 12px;
       display: grid;
@@ -246,6 +259,7 @@
     let showMore = false;
     let searchQuery = "";
     let selectedCity = "";
+    let selectedTag = "";
 
     function parseCSV(text) {
       const rows = [];
@@ -265,6 +279,7 @@
       return rows.filter(r => r.some(Boolean)).map(r => {
         const obj = {};
         headers.forEach((h, idx) => obj[h] = (r[idx] || "").trim());
+        obj._colH = (r[7] || "").trim();
         return obj;
       });
     }
@@ -284,6 +299,35 @@
       return status.includes("đang tuyển");
     }
 
+    function getTags(jd) {
+      const raw = pick(jd, ["tag", "tags", "ưu tiên", "nhan"]) || jd._colH || "";
+      if (!raw) return [];
+      return raw.split(/[,;|]/).map(t => t.trim()).filter(Boolean);
+    }
+
+    function tagClass(t) {
+      const s = t.toLowerCase();
+      if (s === "mới" || s.includes("mới") || s.includes("new")) return "tag-moi";
+      if (s.includes("gấp") || s.includes("gap")) return "tag-gap";
+      if (s.includes("số lượng") || s.includes("sll")) return "tag-sll";
+      if (s.includes("fresher") || s.includes("không yêu cầu")) return "tag-fresher";
+      if (s.includes("lương") || s.includes("thưởng")) return "tag-luong";
+      return "tag-default";
+    }
+
+    function tagWeight(jd) {
+      const tags = getTags(jd).map(t => t.toLowerCase());
+      if (tags.some(t => t === "mới" || t.includes("mới") || t.includes("new"))) return 1;
+      if (tags.some(t => t.includes("gấp") || t.includes("gap"))) return 2;
+      if (tags.some(t => t.includes("số lượng") || t.includes("sll"))) return 3;
+      if (tags.length) return 4;
+      return 9;
+    }
+
+    function renderTagChips(jd) {
+      return getTags(jd).map(t => `<span class="tag-chip ${tagClass(t)}">${t}</span>`).join("");
+    }
+
     function block(title, content, cls = "") {
       const body = content
         ? `<p>${content}</p>`
@@ -293,19 +337,23 @@
 
     function getFilteredJobs() {
       const q = searchQuery.trim().toLowerCase();
-      return openJobs.filter(j => {
-        const city = pick(j, ["thành phố", "thanh_pho"]);
-        const ma = pick(j, ["mã job", "ma_jd"]).toLowerCase();
-        const vt = pick(j, ["vị trí", "tieu_de"]).toLowerCase();
-        const dd = pick(j, ["địa điểm", "dia_diem"]).toLowerCase();
-        const luong = pick(j, ["mức lương", "luong"]).toLowerCase();
+      return openJobs
+        .filter(j => {
+          const city = pick(j, ["thành phố", "thanh_pho"]);
+          const ma = pick(j, ["mã job", "ma_jd"]).toLowerCase();
+          const vt = pick(j, ["vị trí", "tieu_de"]).toLowerCase();
+          const dd = pick(j, ["địa điểm", "dia_diem"]).toLowerCase();
+          const luong = pick(j, ["mức lương", "luong"]).toLowerCase();
+          const tags = getTags(j).map(t => t.toLowerCase());
 
-        if (selectedCity && city !== selectedCity) return false;
-        if (q && !(ma.includes(q) || vt.includes(q) || city.toLowerCase().includes(q) || dd.includes(q) || luong.includes(q))) {
-          return false;
-        }
-        return true;
-      });
+          if (selectedCity && city !== selectedCity) return false;
+          if (selectedTag && !tags.includes(selectedTag.toLowerCase())) return false;
+          if (q && !(ma.includes(q) || vt.includes(q) || city.toLowerCase().includes(q) || dd.includes(q) || luong.includes(q) || tags.some(t => t.includes(q)))) {
+            return false;
+          }
+          return true;
+        })
+        .sort((a, b) => tagWeight(a) - tagWeight(b));
     }
 
     function renderBoard() {
@@ -314,8 +362,13 @@
         .concat(cities.map(c => `<option value="${c}" ${c === selectedCity ? "selected" : ""}>${c}</option>`))
         .join("");
 
+      const allTags = [...new Set(openJobs.flatMap(getTags))];
+      const tagOptions = [`<option value="">Tất cả nhãn (Tag)</option>`]
+        .concat(allTags.map(t => `<option value="${t}" ${t === selectedTag ? "selected" : ""}>${t}</option>`))
+        .join("");
+
       const filtered = getFilteredJobs();
-      const hasFilter = Boolean(searchQuery.trim() || selectedCity);
+      const hasFilter = Boolean(searchQuery.trim() || selectedCity || selectedTag);
       const items = (showMore || hasFilter) ? filtered : filtered.slice(0, 6);
 
       const htmlItems = items.length
@@ -328,7 +381,10 @@
             const active = ma === currentId ? "active" : "";
             return `
               <a class="job-item ${active}" href="?id=${encodeURIComponent(ma)}">
-                <span class="job-tag">${tt}</span>
+                <div class="badges-row">
+                  <span class="badge">${tt}</span>
+                  ${renderTagChips(j)}
+                </div>
                 <div class="job-title">${vt}</div>
                 <div class="job-sub">${ma}${kv ? " · " + kv : ""}${luong ? " · " + luong : ""}</div>
               </a>
@@ -347,8 +403,9 @@
             ${toggleBtn}
           </div>
           <div class="filters">
-            <input id="job-search" class="input" type="search" placeholder="Tìm mã job, chức danh, khu vực, lương..." oninput="handleSearch(this.value)" />
+            <input id="job-search" class="input" type="search" placeholder="Tìm mã job, chức danh, khu vực, lương, tag..." oninput="handleSearch(this.value)" />
             <select class="select" onchange="handleCity(this.value)">${cityOptions}</select>
+            ${allTags.length ? `<select class="select" onchange="handleTag(this.value)">${tagOptions}</select>` : ""}
           </div>
           <div class="job-list">${htmlItems}</div>
         </div>
@@ -370,7 +427,8 @@
       const luong = pick(jd, ["mức lương", "luong"]) || "Thỏa thuận";
       const gio = pick(jd, ["thời gian làm việc", "gio_lam"]) || "Trao đổi khi PV";
       const kv = [pick(jd, ["địa điểm", "dia_diem"]), pick(jd, ["thành phố", "thanh_pho"])].filter(Boolean).join(", ") || "-";
-      const hinhThuc = pick(jd, ["nhóm việc", "hình thức", "loại hình"]) || "Headhunter / Toàn thời gian";
+      const tags = getTags(jd);
+      const tagDisplay = tags.length ? tags.join(" · ") : "Đang cập nhật";
       const cty = pick(jd, ["company", "cong_ty"]) || "Bà mai se việc";
       const note = pick(jd, ["ghi chú cho ứng viên", "loi_ba_mai"]);
       const desc = pick(jd, ["description", "cong_viec"]);
@@ -388,14 +446,17 @@
 
       document.getElementById("app").innerHTML = `
         <div class="hero">
-          <span class="badge">${ma} · ${tt}</span>
+          <div class="badges-row">
+            <span class="badge">${ma} · ${tt}</span>
+            ${renderTagChips(jd)}
+          </div>
           <h1>${vt}</h1>
           <div class="meta">${cty}</div>
           <div class="summary">
             <div class="pill"><small>Mức lương</small><strong>${luong}</strong></div>
             <div class="pill"><small>Thời gian</small><strong>${gio}</strong></div>
             <div class="pill"><small>Khu vực</small><strong>${kv}</strong></div>
-            <div class="pill"><small>Hình thức</small><strong>${hinhThuc}</strong></div>
+            <div class="pill"><small>Nhãn ưu tiên</small><strong>${tagDisplay}</strong></div>
           </div>
         </div>
         ${note ? `<div class="note"><strong>Lời nhắn của Bà mai:</strong> ${note}</div>` : ""}
@@ -420,6 +481,7 @@
     window.toggleBoard = function() { showMore = !showMore; renderPage(); };
     window.handleSearch = function(val) { searchQuery = val; renderPage(); };
     window.handleCity = function(val) { selectedCity = val; renderPage(); };
+    window.handleTag = function(val) { selectedTag = val; renderPage(); };
 
     async function init() {
       currentId = (new URLSearchParams(location.search).get("id") || "").trim();
