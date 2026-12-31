@@ -13,12 +13,13 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{
-  margin:0;padding:18px 18px 118px;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  margin:0;padding:18px 18px 40px;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   color:var(--ink);min-height:100vh;overflow-x:hidden;
   background:radial-gradient(ellipse at 5% 8%,#dff8f0 0,transparent 30%),
              radial-gradient(ellipse at 95% 8%,#fff0c9 0,transparent 30%),
              radial-gradient(ellipse at 90% 85%,#f7e9ff 0,transparent 32%),var(--cream);
 }
+body.has-cta{padding-bottom:108px}
 .wrap{width:min(1160px,100%);margin:0 auto}
 
 /* Header & Nav */
@@ -49,7 +50,7 @@ h1{margin:10px 0;font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:
 h1 span{color:var(--pink)}
 h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
 .lead{margin:0 0 18px;color:#686b80;font-size:14.5px;line-height:1.65;max-width:620px}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.muted{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
 
 .actions{display:flex;flex-wrap:wrap;gap:10px}
 .action-btn{
@@ -91,7 +92,6 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
 .badge{border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800}
 .b-code{background:#f1f3f9;color:#59617b}
-.b-anon{background:#f3eff7;color:#6c5b7b;border:1px solid #e4dceb}
 .b-tag{background:#fff0f5;color:#a34269;border:1px solid #f8dce7}
 
 /* Detail */
@@ -110,49 +110,62 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
 .bamai-note p{margin:0 0 8px;font-size:13.5px;line-height:1.68;white-space:pre-line}
 .bamai-sign{font-size:12.5px;font-style:italic;font-weight:700;color:var(--pink)}
 
-/* Companies & About */
-.companies{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-bottom:18px;width:100%}
-.company{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:.18s}
+/* Partners / Companies */
+.companies{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-bottom:18px;width:100%}
+.company{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;cursor:pointer;transition:.18s;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .company:hover{transform:translateY(-2px);border-color:#ef9fbc}
-.company h3{margin:0 0 6px;font-size:15.5px;color:var(--navy)}
-.company-num{margin-top:10px;font-size:12px;font-weight:850;color:var(--pink)}
-.company-empty{
-  grid-column:1/-1;background:#fbfafc;border:1px dashed #e2dce8;border-radius:18px;
-  padding:20px;color:var(--muted);font-size:13px;line-height:1.6;
-}
+.company.is-confidential{background:#faf8fc;border-style:dashed}
+.company h3{margin:0;font-size:15.5px;color:var(--navy)}
+.company-tag{font-size:11px;font-weight:750;color:#21675d;background:var(--mint);padding:3px 9px;border-radius:999px;display:inline-block;width:fit-content}
+.company-tag.conf{color:#6c5b7b;background:#f0ebf5}
+.company-num{font-size:12.5px;font-weight:850;color:var(--pink)}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
 .step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
 .step-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;margin-bottom:10px;font-size:18px}
 .s1{background:var(--pink-soft);color:var(--pink)} .s2{background:var(--yellow);color:#a17a16} .s3{background:var(--mint);color:#287e70}
 
-/* Footer, CTA & Mobile Bottom Nav */
-.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:18px 4px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+/* Footer, Dynamic CTA & Toast */
+.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:18px 4px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;margin-top:20px}
 .footer a{color:var(--navy);text-decoration:none;font-weight:700;margin-left:14px}
 
 .cta-bar{
   position:fixed;left:0;right:0;bottom:0;z-index:99;
-  display:flex;justify-content:center;align-items:center;gap:9px;
+  display:none;justify-content:center;align-items:center;gap:10px;
   padding:10px 16px;background:rgba(255,255,255,.96);
   border-top:1px solid var(--line);backdrop-filter:blur(12px);
+  box-shadow:0 -6px 20px rgba(48,51,75,.04);
 }
-.cta{min-width:170px;text-decoration:none;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:800;text-align:center}
+.cta-bar.show{display:flex}
+.cta{
+  min-width:170px;border:0;cursor:pointer;text-decoration:none;padding:11px 16px;
+  border-radius:12px;font-size:12.5px;font-weight:800;text-align:center;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;
+}
 .cta-mail{background:var(--pink);color:#fff}
 .cta-zalo{background:#eaf3ff;color:#1767b6}
 .cta-pool{background:var(--mint);color:#21675d;border:1px solid #d0eee4}
+.cta svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+
+.toast{
+  position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(10px);
+  background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;
+  font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:200;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 .bottom-nav{display:none}
 
 @media(max-width:860px){.filters{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
-  body{padding:12px 12px 172px}
+  body{padding:12px 12px 92px}
+  body.has-cta{padding-bottom:172px}
   .topbar{top:6px;padding:12px 16px;border-radius:18px}
   .nav{display:none}
   .two-col,.jobs,.summary,.detail-grid,.companies,.steps{grid-template-columns:1fr}
   .span-2{grid-column:auto}
-  .cta-bar{bottom:64px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px}
-  .cta{min-width:0;font-size:10.5px;padding:9px 6px}
-  .cta-pool{grid-column:1/-1}
+  .cta-bar{bottom:64px;gap:6px;padding:8px 10px;flex-wrap:wrap}
+  .cta{min-width:0;flex:1 1 auto;font-size:11px;padding:9px 8px}
   .bottom-nav{
     position:fixed;left:0;right:0;bottom:0;z-index:101;height:64px;
     display:grid;grid-template-columns:repeat(4,1fr);align-items:center;
@@ -161,6 +174,7 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
   .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8c8e9d;font-size:11px;font-weight:650;cursor:pointer}
   .bottom-nav a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
   .bottom-nav a.active{color:#ff72a1}
+  .toast{bottom:150px}
 }
 </style>
 </head>
@@ -185,26 +199,24 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
     </footer>
   </div>
 
-  <div class="cta-bar">
-    <a class="cta cta-mail" id="cta-mail" href="mailto:bamaiseviec@gmail.com">Gửi CV / Email</a>
-    <a class="cta cta-zalo" href="https://zalo.me/0708978127" target="_blank" rel="noopener">Nhắn Zalo Bà mai se việc</a>
-    <a class="cta cta-pool" href="https://forms.gle/XnrpqXLx5WXhYJ416" target="_blank" rel="noopener">Chưa thấy job hợp? Sổ Bà mai</a>
-  </div>
+  <div class="cta-bar" id="cta-bar"></div>
+  <div class="toast" id="toast">Đã copy email bamaiseviec@gmail.com</div>
   <nav class="bottom-nav" id="mobile-nav"></nav>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxudvIoGY-u3ZK0ffosvsjTzM0B6Hg0f5cX9pO0SKT4jp0KKLjFScc3wjIbKs7LQDsCEQ/exec";
     const EMAIL_CV = "bamaiseviec@gmail.com";
     const ZALO = "0708978127";
+    const POOL_URL = "https://forms.gle/XnrpqXLx5WXhYJ416";
 
     const NAV_ITEMS = [
       { key:"home", label:"Trang chủ", icon:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
       { key:"jobs", label:"Việc ngon", icon:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>' },
-      { key:"companies", label:"Công ty", icon:'<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>' },
+      { key:"companies", label:"Đối tác", icon:'<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>' },
       { key:"about", label:"Về Bà mai", icon:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' },
     ];
 
-    const state = { jobs:[], view:"home", id:"", q:"", city:"", exp:"", tag:"", company:"", more:false };
+    const state = { jobs:[], view:"home", id:"", q:"", city:"", exp:"", tag:"", company:"", filterMode:"", more:false };
 
     const esc = s => String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
     const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
@@ -224,20 +236,42 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
     const isHeadhunt = jd => {
       let raw = pick(jd, ["mass/headhunt","xác thực dữ liệu","xac_thuc_du_lieu","loai_tuyen","loại tuyển"]);
       if (!raw) {
-        const foundKey = Object.keys(jd || {}).find(k => /mass.?headhunt|xac.?thuc|loai.?tuyen|headhunt/i.test(k));
+        const foundKey = Object.keys(jd || {}).find(k => /mass.?headhunt|xac.?thuc|loai.?tuyen/i.test(k));
         if (foundKey) raw = String(jd[foundKey] || "");
       }
       const m = String(raw || "").trim().toLowerCase();
-      if (m === "mass" || m.includes("mass") || m.includes("công khai")) return false;
+      if (m.includes("mass") || m.includes("công khai")) return false;
       return true;
     };
 
     const companyName = jd => isHeadhunt(jd)
-      ? (pick(jd, ["ten_hien_thi_cty","tên hiển thị cty"]) || "Đối tác bảo mật của Bà mai")
-      : (pick(jd, ["company","cong_ty","công ty"]) || "Bà mai se việc");
+      ? (pick(jd, ["company_display","ten_hien_thi_cty","tên hiển thị cty"]) || "Đối tác bảo mật của Bà mai")
+      : (pick(jd, ["company_display","company","cong_ty","công ty"]) || "Đối tác của Bà mai");
 
     const expText = jd => pick(jd, ["kinh nghiệm","kinh_nghiem","experience"]) || "Trao đổi khi PV";
-    const tagsOf = jd => (pick(jd, ["tag","tags","nhan"]) || jd._tag || jd._colH || "").split(/[,;|]/).map(t=>t.trim()).filter(Boolean);
+    const tagsOf = jd => (pick(jd, ["tag","tags","nhan"]) || jd._tag || "").split(/[,;|]/).map(t=>t.trim()).filter(Boolean);
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    window.copyEmail = () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL_CV).then(() => showToast("Đã copy email: " + EMAIL_CV));
+      } else {
+        const inp = document.createElement("input");
+        inp.value = EMAIL_CV;
+        document.body.appendChild(inp);
+        inp.select();
+        document.execCommand("copy");
+        document.body.removeChild(inp);
+        showToast("Đã copy email: " + EMAIL_CV);
+      }
+    };
 
     function renderNavs() {
       const active = state.view === "detail" ? "jobs" : state.view;
@@ -246,16 +280,52 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
       document.getElementById("mobile-nav").innerHTML = html;
     }
 
+    function renderCtaBar() {
+      const bar = document.getElementById("cta-bar");
+      let html = "";
+      if (state.view === "detail") {
+        html = `
+          <button class="cta cta-mail" onclick="copyEmail()">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Ứng tuyển (Copy email)
+          </button>
+          <a class="cta cta-zalo" href="https://zalo.me/${ZALO}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Trao đổi thêm (Zalo)
+          </a>
+          <a class="cta cta-pool" href="${POOL_URL}" target="_blank" rel="noopener">Để lại CV (Talent Pool)</a>
+        `;
+      } else if (state.view === "jobs") {
+        html = `
+          <a class="cta cta-zalo" href="https://zalo.me/${ZALO}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Trao đổi thêm (Zalo)
+          </a>
+          <a class="cta cta-pool" href="${POOL_URL}" target="_blank" rel="noopener">Để lại CV khi chưa thấy job hợp</a>
+        `;
+      } else if (state.view === "companies") {
+        html = `
+          <a class="cta cta-zalo" href="https://zalo.me/${ZALO}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Trao đổi với Bà mai (Zalo)
+          </a>
+        `;
+      }
+      bar.innerHTML = html;
+      const show = Boolean(html);
+      bar.classList.toggle("show", show);
+      document.body.classList.toggle("has-cta", show);
+    }
+
     function jobCard(j) {
       const ma = pick(j, ["mã job","ma_jd"]) || "JD";
       const vt = pick(j, ["vị trí","tieu_de"]) || "Vị trí tuyển dụng";
       const luong = pick(j, ["mức lương","luong"]) || "Thỏa thuận";
       const kv = [pick(j, ["địa điểm","dia_diem"]), pick(j, ["thành phố","thanh_pho"])].filter(Boolean).join(", ");
-      const anon = isHeadhunt(j) ? `<span class="badge b-anon">Bảo mật</span>` : "";
       const tags = tagsOf(j).map(t => `<span class="badge b-tag">${esc(t)}</span>`).join("");
       return `
         <a class="job" href="?id=${encodeURIComponent(ma)}" onclick="openJob('${esc(ma)}',event)">
-          <div class="badges"><span class="badge b-code">${esc(ma)}</span>${anon}${tags}</div>
+          <div class="badges"><span class="badge b-code">${esc(ma)}</span>${tags}</div>
           <div class="job-title">${esc(vt)}</div>
           <div class="job-meta">${esc(companyName(j))}${kv ? " · "+esc(kv) : ""}</div>
           <div class="job-meta"><strong>${esc(luong)}</strong> · ${esc(expText(j))}</div>
@@ -267,6 +337,7 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
       return state.jobs.filter(j => {
         const ma = pick(j, ["mã job","ma_jd"]);
         if (exclude && ma === exclude) return false;
+        if (state.filterMode === "headhunt" && !isHeadhunt(j)) return false;
         if (state.company && (isHeadhunt(j) || companyName(j) !== state.company)) return false;
         if (state.city && pick(j, ["thành phố","thanh_pho"]) !== state.city) return false;
         if (state.exp && expText(j) !== state.exp) return false;
@@ -284,11 +355,18 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
       const exps = [...new Set(state.jobs.map(expText).filter(Boolean))];
       const tags = [...new Set(state.jobs.flatMap(tagsOf))];
       const list = filteredJobs(exclude);
-      const hasFilter = Boolean(state.q.trim() || state.city || state.exp || state.tag || state.company);
+      const hasFilter = Boolean(state.q.trim() || state.city || state.exp || state.tag || state.company || state.filterMode);
       const limit = exclude ? 4 : 12;
       const items = (state.more || hasFilter) ? list : list.slice(0, limit);
 
       const sel = (opts, cur, placeholder, key) => `<select class="select" onchange="setFilter('${key}',this.value)"><option value="">${placeholder}</option>${opts.map(o=>`<option value="${esc(o)}" ${o===cur?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
+
+      let activeChip = "";
+      if (state.company) {
+        activeChip = `<div class="chip-bar">Đang xem vị trí của: <strong>${esc(state.company)}</strong> <button class="chip-clear" onclick="state.company='';render()">Xóa lọc ×</button></div>`;
+      } else if (state.filterMode === "headhunt") {
+        activeChip = `<div class="chip-bar">Đang xem: <strong>Các đối tác bảo mật</strong> <button class="chip-clear" onclick="state.filterMode='';render()">Xóa lọc ×</button></div>`;
+      }
 
       return `
         <div class="card span-2">
@@ -296,14 +374,14 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
             <h2 style="margin:0">${esc(title)} (${list.length})</h2>
             ${(!hasFilter && list.length>limit) ? `<button class="more-btn" onclick="state.more=!state.more;render()">${state.more?"Thu gọn":"Xem thêm ("+list.length+")"}</button>` : ""}
           </div>
-          ${state.company ? `<div class="chip-bar">Đang lọc công ty: <strong>${esc(state.company)}</strong> <button class="chip-clear" onclick="state.company='';render()">Xóa lọc ×</button></div>` : ""}
+          ${activeChip}
           <div class="filters">
             <input id="q-input" class="input" type="search" placeholder="Tìm mã job, vị trí, công ty, khu vực..." oninput="state.q=this.value;render(true)" />
             ${sel(cities, state.city, "Tất cả thành phố", "city")}
             ${sel(exps, state.exp, "Tất cả kinh nghiệm", "exp")}
             ${sel(tags, state.tag, "Tất cả nhãn (Tag)", "tag")}
           </div>
-          <div class="jobs">${items.length ? items.map(jobCard).join("") : `<p class="muted">Chưa có vị trí khớp bộ lọc — gửi CV vào sổ Bà mai nhé.</p>`}</div>
+          <div class="jobs">${items.length ? items.map(jobCard).join("") : `<p class="muted">Chưa có vị trí khớp bộ lọc — để lại CV trong sổ Bà mai để nhận cơ hội phù hợp nhé.</p>`}</div>
         </div>`;
     }
 
@@ -315,12 +393,12 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
           <p class="lead">Bà mai se việc kết nối người phù hợp với cơ hội nghề nghiệp phù hợp — đồng hành cùng ứng viên và doanh nghiệp bằng sự tận tâm, rõ ràng.</p>
           <div class="actions">
             <button class="action-btn action-primary" onclick="go('jobs')">Khám phá việc đang tuyển ↗</button>
-            <button class="action-btn action-mint" onclick="go('companies')">Xem đối tác & Doanh nghiệp</button>
+            <button class="action-btn action-mint" onclick="go('companies')">Xem đối tác đồng hành</button>
           </div>
         </section>
         <section class="two-col">
-          <div class="role-card" onclick="go('jobs')"><span class="mini">DÀNH CHO ỨNG VIÊN</span><h3>Tìm công việc phù hợp?</h3><p>Lọc theo khu vực, kinh nghiệm hoặc gửi CV vào sổ Bà mai.</p><div class="link-pink">Tìm việc cùng Bà mai <span>→</span></div></div>
-          <div class="role-card mint" onclick="go('companies')"><span class="mini" style="color:#2a8b7d">DÀNH CHO DOANH NGHIỆP</span><h3>Cần tìm đúng người?</h3><p>Hỗ trợ tuyển Mass công khai hoặc Headhunt bảo mật.</p><div class="link-pink">Xem cách hợp tác <span>→</span></div></div>
+          <div class="role-card" onclick="go('jobs')"><span class="mini">DÀNH CHO ỨNG VIÊN</span><h3>Tìm công việc phù hợp?</h3><p>Lọc theo khu vực, kinh nghiệm hoặc để lại CV để Bà mai kết nối.</p><div class="link-pink">Tìm việc cùng Bà mai <span>→</span></div></div>
+          <div class="role-card mint" onclick="go('companies')"><span class="mini" style="color:#2a8b7d">DÀNH CHO DOANH NGHIỆP</span><h3>Cần tìm đúng người?</h3><p>Đồng hành tuyển dụng Mass công khai và Headhunt bảo mật.</p><div class="link-pink">Xem cách hợp tác <span>→</span></div></div>
         </section>
         <div class="board-top"><h2 style="margin:0">Vị trí nổi bật</h2><a class="link-pink" style="cursor:pointer" onclick="go('jobs',event)">Xem tất cả (${state.jobs.length}) <span>↗</span></a></div>
         <div class="jobs">${state.jobs.slice(0,4).map(jobCard).join("")}</div>`;
@@ -328,29 +406,45 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
 
     function companiesView() {
       const map = new Map();
-      let anon = 0;
+      let anonCount = 0;
       state.jobs.forEach(j => {
-        if (isHeadhunt(j)) return void anon++;
+        if (isHeadhunt(j)) return void anonCount++;
         const name = companyName(j);
         const city = pick(j, ["thành phố","thanh_pho"]);
         if (!map.has(name)) map.set(name, { count:0, cities:new Set() });
         const e = map.get(name); e.count++; if (city) e.cities.add(city);
       });
-      const cards = [...map.entries()].map(([name, info]) => `
+
+      const massCards = [...map.entries()].map(([name, info]) => `
         <div class="company" onclick="pickCompany('${esc(name).replace(/'/g,"\\'")}')">
+          <span class="company-tag">Tuyển Mass</span>
           <h3>${esc(name)}</h3>
           <div class="job-meta">${[...info.cities].join(", ") || "Nhiều khu vực"}</div>
-          <div class="company-num">${info.count} vị trí đang mở →</div>
+          <div class="company-num">${String(info.count).padStart(2,"0")} vị trí đang mở →</div>
         </div>`).join("");
+
+      const anonCard = anonCount > 0 ? `
+        <div class="company is-confidential" onclick="pickHeadhunt()">
+          <span class="company-tag conf">Tuyển Headhunt</span>
+          <h3>Các đối tác bảo mật khác</h3>
+          <div class="job-meta">Doanh nghiệp yêu cầu giữ kín thương hiệu khi đăng tuyển công khai.</div>
+          <div class="company-num">${String(anonCount).padStart(2,"0")} vị trí đang mở →</div>
+        </div>` : "";
+
       return `
-        <div class="board-top"><div><span class="mini">PARTNERS & EMPLOYERS</span><h2 style="margin:4px 0">Doanh nghiệp đang tuyển dụng</h2><p class="muted">Đối tác Mass công khai tên. Ngoài ra còn <strong>${anon}</strong> vị trí Headhunt bảo mật tại mục Việc ngon.</p></div></div>
-        <div class="companies">
-          ${cards || `<div class="company-empty">Hiện chưa có job nào được đánh dấu <strong>Mass</strong> (công khai tên công ty) trả về từ Sheet. Bạn kiểm tra cột <strong>Mass/Headhunt</strong> trên Google Sheet và đảm bảo <code>WebApp.gs</code> đã deploy bản mới nhé.</div>`}
+        <div class="board-top">
+          <div>
+            <span class="mini">PARTNERS</span>
+            <h2 style="margin:4px 0">Các đối tác đang đồng hành</h2>
+            <p class="muted">Tổng hợp các doanh nghiệp đang mở tuyển cùng Bà mai se việc — bao gồm cả vị trí công khai thương hiệu và các vị trí tuyển dụng bảo mật.</p>
+          </div>
         </div>
+        <div class="companies">${massCards}${anonCard}</div>
         <div class="panel" style="background:linear-gradient(110deg,#fff0f5,#f0eaff 58%,#e7f8f2)">
-          <span class="mini">FOR EMPLOYERS</span><h2>Tuyển đúng người. Nhẹ gánh tuyển dụng.</h2>
-          <p class="lead">Phí dịch vụ trao đổi theo kết quả tuyển dụng thành công.</p>
-          <a class="action-btn action-primary" href="https://zalo.me/${ZALO}" target="_blank" rel="noopener">Gửi nhu cầu tuyển dụng ↗</a>
+          <span class="mini">FOR EMPLOYERS</span>
+          <h2>Đồng hành tuyển đúng người, nhẹ nhàng và hiệu quả.</h2>
+          <p class="lead">Dù doanh nghiệp bạn cần tuyển số lượng lớn (Mass) hay tìm nhân sự chủ chốt cần bảo mật thông tin (Headhunt), Bà mai luôn sẵn sàng lắng nghe và kết nối ứng viên phù hợp. Chi phí hợp tác minh bạch theo kết quả tuyển dụng thành công.</p>
+          <a class="action-btn action-primary" href="https://zalo.me/${ZALO}" target="_blank" rel="noopener">Trao đổi nhu cầu tuyển dụng ↗</a>
         </div>`;
     }
 
@@ -359,10 +453,10 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
         <section class="panel">
           <div class="eyebrow"><span class="dot"></span> ABOUT BÀ MAI SE VIỆC</div>
           <h1>Một kết nối tốt bắt đầu từ <span>sự thấu hiểu.</span></h1>
-          <p class="lead">Không chỉ gửi CV — Bà mai giúp hai bên tìm lựa chọn phù hợp lâu dài.</p>
+          <p class="lead">Không chỉ gửi CV — Bà mai muốn giúp ứng viên và doanh nghiệp tìm được lựa chọn phù hợp lâu dài thông qua sự lắng nghe và tư vấn minh bạch.</p>
         </section>
         <div class="steps">
-          <div class="step"><div class="step-icon s1">♡</div><h3>01. Lắng nghe</h3><p class="muted">Hiểu mong muốn ứng viên và nhu cầu thật của doanh nghiệp.</p></div>
+          <div class="step"><div class="step-icon s1">♡</div><h3>01. Lắng nghe</h3><p class="muted">Hiểu mong muốn ứng viên và nhu cầu thực tế của doanh nghiệp.</p></div>
           <div class="step"><div class="step-icon s2">✦</div><h3>02. Kết nối</h3><p class="muted">Đối chiếu tiêu chí và giới thiệu đúng cơ hội.</p></div>
           <div class="step"><div class="step-icon s3">↗</div><h3>03. Đồng hành</h3><p class="muted">Hỗ trợ trao đổi xuyên suốt quá trình phỏng vấn.</p></div>
         </div>
@@ -375,19 +469,15 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
       const ma = pick(jd,["mã job","ma_jd"]) || "JD";
       const vt = pick(jd,["vị trí","tieu_de"]) || "Vị trí tuyển dụng";
       const pref = pick(jd,["preferred","ưu tiên","uu_tien"]);
-      const note = pick(jd,[
-        "lời nhắn từ bà mai","ghi chú cho ứng viên","loi_ba_mai",
-        "lời nhắn của bà mai","bà mai nhắn bạn","ghi chú","note"
-      ]);
+      const note = pick(jd,["lời nhắn từ bà mai","ghi chú cho ứng viên","loi_ba_mai","lời nhắn của bà mai","ghi chú","note"]);
       const box = (t, c, cls="", hide=false) => (!c && hide) ? "" : `<div class="card ${cls}"><h2>${esc(t)}</h2><p>${c ? rich(c) : "Đang cập nhật — nhắn Zalo Bà mai để nhận JD đầy đủ."}</p></div>`;
 
       document.title = `${ma} - ${vt} | Bà mai se việc`;
-      document.getElementById("cta-mail").href = `mailto:${EMAIL_CV}?subject=${encodeURIComponent("Ứng tuyển "+ma+" - "+vt)}`;
 
       return `
         <a class="back" onclick="go('jobs',event)">← Quay lại danh sách Việc ngon</a>
         <section class="panel">
-          <div class="badges"><span class="badge b-code">${esc(ma)}</span>${isHeadhunt(jd)?`<span class="badge b-anon">Bảo mật</span>`:""}${tagsOf(jd).map(t=>`<span class="badge b-tag">${esc(t)}</span>`).join("")}</div>
+          <div class="badges"><span class="badge b-code">${esc(ma)}</span>${tagsOf(jd).map(t=>`<span class="badge b-tag">${esc(t)}</span>`).join("")}</div>
           <h1 style="font-size:24px">${esc(vt)}</h1>
           <div class="job-meta">${esc(companyName(jd))}</div>
           <div class="summary">
@@ -405,10 +495,10 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
         </div>
         <div class="bamai-note">
           <h3>Lời nhắn từ bà mai</h3>
-          <p>${note ? rich(note) : "Nếu bạn thấy mình phù hợp phần lớn yêu cầu trên, cứ gửi CV hoặc nhắn Zalo để Bà mai tư vấn kỹ hơn trước khi ứng tuyển nhé."}</p>
+          <p>${note ? rich(note) : "Nếu bạn thấy mình phù hợp phần lớn yêu cầu trên, cứ copy email gửi CV hoặc nhắn Zalo để Bà mai tư vấn kỹ hơn trước khi ứng tuyển nhé."}</p>
           <div class="bamai-sign">Thân gửi, Bà mai ❤️</div>
         </div>
-        ${boardHtml("Các việc làm tương tự khác", ma)}`;
+        ${boardHtml("Khám phá thêm các cơ hội khác", ma)}`;
     }
 
     function render(keepFocus=false) {
@@ -416,18 +506,19 @@ h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
       const pos = (keepFocus && el && el.id === "q-input") ? el.selectionStart : null;
       if (state.view !== "detail") {
         document.title = "Bà mai se việc — Mai mối đúng người, kết nối đúng việc";
-        document.getElementById("cta-mail").href = `mailto:${EMAIL_CV}?subject=${encodeURIComponent("Gửi CV tìm việc cùng Bà mai se việc")}`;
       }
       const views = { home:homeView, jobs:()=>boardHtml("Tất cả vị trí đang tuyển"), companies:companiesView, about:aboutView, detail:detailView };
       document.getElementById("app").innerHTML = (views[state.view] || homeView)();
       const qEl = document.getElementById("q-input");
       if (qEl) { qEl.value = state.q; if (pos !== null) { qEl.focus(); qEl.setSelectionRange(pos, pos); } }
       renderNavs();
+      renderCtaBar();
     }
 
     window.go = (view, e) => { if(e)e.preventDefault(); state.view=view; state.id=""; history.pushState(null,"",location.pathname+(view==="home"?"":"#"+view)); scrollTo({top:0,behavior:"smooth"}); render(); };
     window.openJob = (ma, e) => { if(e)e.preventDefault(); state.view="detail"; state.id=ma; history.pushState(null,"","?id="+encodeURIComponent(ma)); scrollTo({top:0,behavior:"smooth"}); render(); };
-    window.pickCompany = name => { state.company=name; go("jobs"); };
+    window.pickCompany = name => { state.company=name; state.filterMode=""; go("jobs"); };
+    window.pickHeadhunt = () => { state.company=""; state.filterMode="headhunt"; go("jobs"); };
     window.setFilter = (k, v) => { state[k]=v; render(); };
 
     function syncUrl() {
