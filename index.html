@@ -481,8 +481,9 @@
       const cty = pick(jd, ["company", "cong_ty"]) || "Bà mai se việc";
       const note = pick(jd, ["ghi chú cho ứng viên", "loi_ba_mai"]);
       const desc = pick(jd, ["description", "cong_viec"]);
-      const req = pick(jd, ["requirements", "yeu_cau"]);
       const ben = pick(jd, ["benefits", "quyen_loi"]);
+      const req = pick(jd, ["requirements", "yeu_cau"]);
+      const pref = pick(jd, ["preferred", "ưu tiên", "uu_tien"]);
 
       document.title = `${ma} - ${vt} | Bà mai se việc`;
       document.getElementById("btn-email").href =
@@ -507,9 +508,10 @@
         </div>
         ${note ? `<div class="note"><strong>Lời nhắn của Bà mai:</strong> ${note}</div>` : ""}
         <div class="grid-main">
-          ${block("Công việc chính", desc, "span-2")}
-          ${block("Yêu cầu", req)}
+          ${block("Công việc chính", desc)}
           ${block("Quyền lợi", ben)}
+          ${block("Yêu cầu", req)}
+          ${block("Ưu tiên ứng viên", pref)}
           ${renderBoard("Vị trí đang tuyển khác tại Bà mai se việc")}
         </div>
       `;
