@@ -304,7 +304,7 @@
   </div>
 
   <script>
-    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDuhO0xy1PX-4pPDKYN1qbIhH4J7w5cdkV744x8sAWMhWSgxJqhNfIjEXKo3YtNFOj1AqECzVmkFww/pub?gid=1104330624&single=true&output=csv";
+    const API_URL = "https://script.google.com/macros/s/AKfycby1Qqmt7-l98gyjXmDhsQwThKa7DBCMIutgYnfOAvQzCiSQYH9n0fCxhMKUTxNKjhmcCA/exec";
     const EMAIL_NHAN_CV = "bamaiseviec@gmail.com";
     const ZALO_PHONE = "0708978127";
     const TALENT_POOL_URL = "https://forms.gle/XnrpqXLx5WXhYJ416";
@@ -316,29 +316,6 @@
     let searchQuery = "";
     let selectedCity = "";
     let selectedTag = "";
-
-    function parseCSV(text) {
-      const rows = [];
-      let row = [], col = "", inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
-        if (ch === '"' && inQuotes && next === '"') { col += '"'; i++; }
-        else if (ch === '"') { inQuotes = !inQuotes; }
-        else if (ch === ',' && !inQuotes) { row.push(col); col = ""; }
-        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
-          if (ch === '\r' && next === '\n') i++;
-          row.push(col); rows.push(row); row = []; col = "";
-        } else { col += ch; }
-      }
-      if (col.length || row.length) { row.push(col); rows.push(row); }
-      const headers = (rows.shift() || []).map(h => h.trim().toLowerCase());
-      return rows.filter(r => r.some(Boolean)).map(r => {
-        const obj = {};
-        headers.forEach((h, idx) => obj[h] = (r[idx] || "").trim());
-        obj._colH = (r[7] || "").trim();
-        return obj;
-      });
-    }
 
     function pick(jd, keys) {
       for (const k of keys) {
@@ -566,14 +543,14 @@
       isHomeMode = !idParam;
       currentId = idParam;
 
-      const res = await fetch(CSV_URL);
-      const allJobs = parseCSV(await res.text());
-      openJobs = allJobs.filter(isOpenJob);
+      const res = await fetch(API_URL + "?t=" + Date.now());
+      const data = await res.json();
+      openJobs = Array.isArray(data) ? data.filter(isOpenJob) : [];
       renderPage();
     }
 
     init().catch(() => {
-      document.getElementById("app").textContent = "Không đọc được Sheet. Kiểm tra lại link CSV của tab Web_Public nhé.";
+      document.getElementById("app").textContent = "Không đọc được dữ liệu từ Web App. Kiểm tra lại quyền Anyone khi Deploy nhé.";
     });
   </script>
 </body>
