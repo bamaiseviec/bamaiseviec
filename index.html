@@ -7,809 +7,419 @@
 <title>Bà mai se việc — Mai mối đúng người, kết nối đúng việc</title>
 <style>
 :root {
-  --navy: #24366f;
-  --ink: #30334b;
-  --muted: #73758a;
-  --pink: #e9578b;
-  --pink-soft: #fff0f5;
-  --mint: #dff6ef;
-  --yellow: #fff3c9;
-  --lav: #f0eaff;
-  --line: #eeeaf0;
-  --paper: #fff;
-  --cream: #fffdf8;
+  --navy:#24366f; --ink:#30334b; --muted:#73758a; --pink:#e9578b;
+  --pink-soft:#fff0f5; --mint:#dff6ef; --yellow:#fff3c9; --line:#eeeaf0; --cream:#fffdf8;
 }
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{
+  margin:0;padding:18px 18px 118px;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:radial-gradient(ellipse at 5% 8%,#dff8f0 0,transparent 30%),
+             radial-gradient(ellipse at 95% 8%,#fff0c9 0,transparent 30%),
+             radial-gradient(ellipse at 90% 85%,#f7e9ff 0,transparent 32%),var(--cream);
+}
+.wrap{width:min(1160px,100%);margin:auto}
 
-* { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  padding: 20px 20px 100px;
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: var(--ink);
-  background: radial-gradient(ellipse at 5% 8%, #dff8f0 0, transparent 30%),
-              radial-gradient(ellipse at 95% 8%, #fff0c9 0, transparent 30%),
-              radial-gradient(ellipse at 90% 85%, #f7e9ff 0, transparent 32%),
-              var(--cream);
-  overflow-x: hidden;
-  min-height: 100vh;
+/* Header & Nav */
+.topbar{
+  position:sticky;top:12px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:#fff;border:1px solid var(--line);border-radius:26px;padding:14px 22px;margin-bottom:20px;
+  box-shadow:0 12px 32px rgba(48,51,75,.04);
 }
-.wrap { width: min(1160px, 100%); margin: auto; }
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo{width:48px;height:48px;flex:0 0 48px;border-radius:14px;overflow:hidden;background:var(--pink-soft);display:grid;place-items:center}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand-title{font-size:19px;font-weight:850;color:var(--navy);line-height:1.15}
+.brand-sub{font-size:11px;color:var(--muted);font-weight:650}
 
-/* HEADER & DESKTOP NAV */
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  background: #fff;
-  border: 1px solid rgba(238, 234, 240, .9);
-  border-radius: 26px;
-  padding: 14px 24px;
-  margin: 0 auto 22px;
-  box-shadow: 0 12px 32px rgba(48, 51, 75, .04);
-  position: sticky;
-  top: 12px;
-  z-index: 100;
+.nav{display:flex;gap:6px}
+.nav a{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);
+  font-size:13px;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;transition:.2s;
 }
-.brand-link { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.logo-box {
-  width: 50px; height: 50px; flex: 0 0 50px;
-  border-radius: 15px; overflow: hidden;
-  background: linear-gradient(135deg, #fff0f5, #e4f8f2, #fff5cf);
-  padding: 2px;
-}
-.logo-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; }
-.brand-name { font-size: 19px; line-height: 1.15; font-weight: 850; letter-spacing: -.4px; color: var(--navy); }
-.brand-tag { font-size: 11px; color: var(--muted); font-weight: 650; margin-top: 2px; }
+.nav a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.nav a:hover,.nav a.active{color:var(--pink);background:var(--pink-soft)}
 
-.desktop-nav { display: flex; gap: 6px; }
-.nav-item {
-  display: flex; align-items: center; gap: 6px;
-  text-decoration: none; color: var(--muted);
-  font-size: 13px; font-weight: 700;
-  padding: 9px 15px; border-radius: 99px;
-  transition: all .2s; cursor: pointer;
-}
-.nav-item svg { width: 16px; height: 16px; stroke-width: 2; stroke: currentColor; fill: none; }
-.nav-item:hover, .nav-item.active { color: var(--pink); background: var(--pink-soft); }
+/* Surfaces */
+.panel,.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;margin-bottom:14px;box-shadow:0 8px 24px rgba(48,51,75,.03)}
+.eyebrow,.mini{font-size:11px;letter-spacing:1.3px;font-weight:850;color:var(--pink);display:inline-flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--pink)}
+h1{margin:10px 0;font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-1.3px;color:var(--navy)}
+h1 span{color:var(--pink)}
+h2{margin:0 0 10px;font-size:18px;color:var(--navy)}
+.lead{margin:0 0 18px;color:#686b80;font-size:14.5px;line-height:1.65;max-width:620px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
 
-/* HERO & SECTIONS */
-.hero-section {
-  background: #fff; border: 1px solid var(--line);
-  border-radius: 26px; padding: 34px; margin-bottom: 18px;
-  box-shadow: 0 8px 26px rgba(48,51,75,.025);
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.action-btn{
+  border:0;border-radius:13px;padding:12px 18px;font-size:13px;font-weight:800;
+  text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s;
 }
-.eyebrow, .mini-label {
-  font-size: 11px; letter-spacing: 1.4px; font-weight: 850; color: var(--pink);
-  display: flex; align-items: center; gap: 8px;
-}
-.eyebrow-dot { width: 7px; height: 7px; background: var(--pink); border-radius: 50%; }
-.hero-title { font-size: clamp(28px, 4vw, 44px); line-height: 1.12; letter-spacing: -1.4px; color: var(--navy); margin: 12px 0; }
-.hero-title span { color: var(--pink); }
-.home-intro { font-size: 14.5px; line-height: 1.65; color: #686b80; margin: 0 0 20px; max-width: 620px; }
-.home-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.home-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  text-decoration: none; border-radius: 13px; padding: 12px 20px;
-  font-weight: 800; font-size: 13px; border: none; cursor: pointer;
-  transition: transform .2s, box-shadow .2s;
-}
-.home-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #24366f14; }
-.home-btn-primary { background: var(--pink); color: #fff; box-shadow: 0 8px 18px #e9578b26; }
-.home-btn-light { background: var(--mint); color: #21675d; }
-.hero-proof { font-size: 11.5px; color: #88899a; margin-top: 16px; }
-.hero-proof span { color: var(--pink); font-size: 14px; margin-right: 4px; }
-.hero-proof i { font-style: normal; margin: 0 6px; color: #d2c9d5; }
+.action-btn:hover{transform:translateY(-2px)}
+.action-primary{background:var(--pink);color:#fff}
+.action-mint{background:var(--mint);color:#21675d}
 
-/* AUDIENCE CARDS */
-.audience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 26px; }
-.audience-card {
-  position: relative; overflow: hidden; display: flex; gap: 16px;
-  min-height: 190px; padding: 24px; border-radius: 24px;
-  border: 1px solid #eeeaf0; background: var(--pink-soft);
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.role-card{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--pink-soft);cursor:pointer}
+.role-card.mint{background:#edf9f5}
+.role-card h3{margin:8px 0 6px;font-size:20px;color:var(--navy)}
+.role-card p{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6}
+.link-pink{font-size:12.5px;font-weight:850;color:var(--navy)}
+.link-pink span{color:var(--pink)}
+
+/* Board & filters */
+.board-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.filters{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,1fr);gap:9px;margin-bottom:14px}
+.input,.select{
+  width:100%;min-height:42px;border:1px solid #e9e5eb;border-radius:13px;
+  padding:10px 13px;background:#fcfbfd;color:var(--ink);font:inherit;font-size:13px;
 }
-.employer-card { background: #edf9f5; }
-.audience-icon {
-  flex: 0 0 42px; width: 42px; height: 42px; border-radius: 14px;
-  display: grid; place-items: center; background: #fff; color: var(--pink);
-  font-size: 20px; box-shadow: 0 5px 15px #24366f0b;
+.chip-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
+.chip-clear{border:0;background:var(--pink-soft);color:var(--pink);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:750;cursor:pointer}
+.more-btn{border:1px solid #bfe9db;background:var(--mint);color:#21675d;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:800;cursor:pointer}
+
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.job{
+  display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;transition:.18s;
 }
-.employer-card .audience-icon { color: #2a8b7d; }
-.audience-card h2 { font-size: 21px; line-height: 1.25; color: var(--navy); margin: 8px 0; }
-.audience-card p { font-size: 13px; line-height: 1.6; color: #73758a; max-width: 390px; margin: 0 0 12px; }
-.text-link { font-size: 12px; font-weight: 850; color: var(--navy); text-decoration: none; cursor: pointer; }
-.text-link span { color: var(--pink); margin-left: 4px; }
-.decor { position: absolute; right: 16px; bottom: -4px; font-size: 76px; opacity: .10; color: var(--pink); pointer-events: none; }
-.decor-heart { color: #2a8b7d; }
+.job:hover{transform:translateY(-2px);border-color:#ef9fbc;background:#fffafd}
+.job-title{font-size:14px;font-weight:800;color:var(--navy);line-height:1.4}
+.job-meta{font-size:12px;color:var(--muted)}
 
-/* HEADINGS */
-.section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 8px 2px 14px; }
-.section-heading h2 { font-size: 23px; letter-spacing: -.5px; color: var(--navy); margin: 6px 0 4px; }
-.section-heading p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
-.all-jobs-link { font-size: 12px; font-weight: 850; color: var(--navy); text-decoration: none; white-space: nowrap; padding-bottom: 4px; cursor: pointer; }
-.all-jobs-link span { color: var(--pink); margin-left: 4px; }
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800}
+.b-code{background:#f1f3f9;color:#59617b}
+.b-anon{background:#f3eff7;color:#6c5b7b;border:1px solid #e4dceb}
+.b-tag{background:#fff0f5;color:#a34269;border:1px solid #f8dce7}
 
-/* CARDS & JOBS */
-.card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; margin-bottom: 14px; box-shadow: 0 8px 26px rgba(48,51,75,.035); }
-.card h2 { margin: 0 0 12px; font-size: 17px; color: var(--navy); }
-.card p { margin: 0; font-size: 13.5px; line-height: 1.65; white-space: pre-line; }
+/* Detail */
+.back{display:inline-block;margin-bottom:12px;font-size:12.5px;font-weight:750;color:var(--muted);cursor:pointer}
+.back:hover{color:var(--pink)}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px}
+.pill{background:#fbfafc;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pill small{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+.pill strong{font-size:13.5px;color:var(--navy)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.span-2{grid-column:1/-1}
+.card p{margin:0;font-size:13.5px;line-height:1.68;white-space:pre-line}
 
-.badges-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.code-chip, .tag-chip { display: inline-block; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; }
-.code-chip { background: #f1f3f9; color: #59617b; }
-.tag-moi { background: #e3f7ef; color: #267b66; border: 1px solid #caeddf; }
-.tag-gap { background: #fff0df; color: #a45a1b; border: 1px solid #f7dfc4; }
-.tag-sll { background: #e7f3ff; color: #346e9c; border: 1px solid #d5e9fb; }
-.tag-fresher { background: #f1eaff; color: #7952a5; border: 1px solid #e5d8fa; }
-.tag-luong { background: #fff4cf; color: #946d14; border: 1px solid #f5e6a9; }
-.tag-anon { background: #f3eff7; color: #6c5b7b; border: 1px solid #e4dceb; }
-.tag-default { background: #fff0f5; color: #a34269; border: 1px solid #f8dce7; }
+.bamai-note{background:var(--pink-soft);border:1px solid #f8dce7;border-radius:20px;padding:20px 22px;margin-bottom:14px}
+.bamai-note h3{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.bamai-note p{margin:0 0 8px;font-size:13.5px;line-height:1.68;white-space:pre-line}
+.bamai-sign{font-size:12.5px;font-style:italic;font-weight:700;color:var(--pink)}
 
-/* DETAIL PAGE */
-.back-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 12.5px; font-weight: 750; color: var(--muted);
-  text-decoration: none; margin-bottom: 14px; cursor: pointer;
-}
-.back-btn:hover { color: var(--pink); }
-h1.job-detail-title { margin: 12px 0 6px; font-size: 24px; line-height: 1.25; color: var(--navy); }
-.meta { color: var(--muted); font-size: 13.5px; font-weight: 600; margin-bottom: 16px; }
-.summary { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-.pill { background: #fbfafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
-.pill small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 3px; }
-.pill strong { font-size: 13.5px; line-height: 1.4; display: block; color: var(--navy); }
+/* Companies & About */
+.companies{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.company{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;transition:.18s}
+.company:hover{transform:translateY(-2px);border-color:#ef9fbc}
+.company h3{margin:0 0 6px;font-size:15.5px;color:var(--navy)}
+.company-num{margin-top:10px;font-size:12px;font-weight:850;color:var(--pink)}
 
-.grid-main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.span-2 { grid-column: 1 / -1; }
-.empty-tip { color: var(--muted); font-style: italic; font-size: 13px; }
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.step-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;margin-bottom:10px;font-size:18px}
+.s1{background:var(--pink-soft);color:var(--pink)} .s2{background:var(--yellow);color:#a17a16} .s3{background:var(--mint);color:#287e70}
 
-/* BÀ MAI NHẮN BẠN MỘT CHÚT */
-.bamai-note {
-  background: var(--pink-soft);
-  border: 1px solid #f8dce7;
-  border-radius: 20px;
-  padding: 20px 22px;
-  margin-bottom: 14px;
-}
-.bamai-note h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--navy); }
-.bamai-note p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.65; color: #3d394b; white-space: pre-line; }
-.bamai-sign { font-size: 12.5px; font-style: italic; color: var(--pink); font-weight: 600; margin-top: 6px; display: block; }
+/* Footer, CTA & Mobile Bottom Nav */
+.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:18px 4px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.footer a{color:var(--navy);text-decoration:none;font-weight:700;margin-left:14px}
 
-/* BOARD & FILTERS */
-.board-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-.filters { display: grid; grid-template-columns: minmax(0, 1.5fr) 1fr 1fr 1fr; gap: 9px; margin-bottom: 14px; }
-.input, .select {
-  border: 1px solid #e9e5eb; background: #fcfbfd; color: var(--ink);
-  border-radius: 13px; padding: 10px 13px; font-size: 13px;
-  font-family: inherit; width: 100%; min-height: 42px;
-}
-.input:focus, .select:focus { outline: 2px solid #f8c6d8; border-color: var(--pink); }
-.active-filter-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12.5px; color: var(--muted); }
-.clear-filter-btn { background: var(--pink-soft); color: var(--pink); border: none; border-radius: 99px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-.toggle-btn { border: 1px solid #bfe9db; background: var(--mint); color: #21675d; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; }
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;justify-content:center;gap:9px;padding:10px 14px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(12px)}
+.cta{min-width:170px;text-decoration:none;padding:11px 14px;border-radius:12px;font-size:12px;font-weight:800;text-align:center}
+.cta-mail{background:var(--pink);color:#fff}
+.cta-zalo{background:#eaf3ff;color:#1767b6}
+.cta-pool{background:var(--mint);color:#21675d;border:1px solid #d0eee4}
 
-.job-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-.job-item {
-  display: flex; flex-direction: column; gap: 7px; text-decoration: none;
-  color: var(--ink); background: #fff; border: 1px solid #eeeaf0;
-  border-radius: 17px; padding: 16px; transition: transform .18s, border-color .18s, box-shadow .18s;
-}
-.job-item:hover { transform: translateY(-2px); border-color: #ef9fbc; box-shadow: 0 8px 22px #24366f0c; background: #fffafd; }
-.job-title { font-weight: 800; font-size: 14px; line-height: 1.4; color: var(--navy); }
-.job-sub { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.bottom-nav{display:none}
 
-/* COMPANIES VIEW */
-.company-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
-.company-card {
-  background: #fff; border: 1px solid var(--line); border-radius: 18px;
-  padding: 18px; cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-}
-.company-card:hover { transform: translateY(-2px); border-color: #ef9fbc; box-shadow: 0 8px 22px #24366f0c; }
-.company-card h3 { margin: 0; font-size: 15.5px; color: var(--navy); }
-.company-meta { font-size: 12px; color: var(--muted); }
-.company-count { font-size: 12px; font-weight: 800; color: var(--pink); }
-
-/* PROCESS & ABOUT */
-.process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
-.process-step { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
-.step-no { position: absolute; right: 18px; top: 15px; font-size: 12px; font-weight: 850; color: #c6c4d0; }
-.step-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; font-size: 20px; margin-bottom: 12px; }
-.step-pink { background: var(--pink-soft); color: var(--pink); }
-.step-yellow { background: var(--yellow); color: #a17a16; }
-.step-mint { background: var(--mint); color: #287e70; }
-.process-step h3 { font-size: 16px; color: var(--navy); margin: 0 0 6px; }
-.process-step p { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin: 0; }
-
-.employer-banner {
-  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  background: linear-gradient(110deg, #fff0f5, #f0eaff 58%, #e7f8f2);
-  border: 1px solid #eee5ef; border-radius: 24px; padding: 26px 30px; margin: 16px 0;
-}
-.employer-banner h2 { font-size: 23px; line-height: 1.2; color: var(--navy); margin: 6px 0; }
-.employer-banner p { max-width: 600px; color: #6e7185; font-size: 13px; line-height: 1.6; margin: 0; }
-
-/* FOOTER */
-.site-footer {
-  display: flex; justify-content: space-between; gap: 16px; align-items: center;
-  padding: 20px 4px 6px; border-top: 1px solid var(--line); color: var(--muted); margin-top: 24px;
-}
-.site-footer strong { font-size: 15px; color: var(--navy); }
-.site-footer p { font-size: 12px; margin: 4px 0 0; }
-.footer-contact { display: flex; gap: 16px; flex-wrap: wrap; }
-.footer-contact a { font-size: 12px; color: var(--navy); text-decoration: none; font-weight: 700; }
-
-/* CTA BAR & BOTTOM NAV */
-.cta-bar {
-  position: fixed; left: 0; right: 0; bottom: 0;
-  background: rgba(255, 255, 255, .96); border-top: 1px solid var(--line);
-  padding: 10px 14px; display: flex; justify-content: center; gap: 9px;
-  z-index: 99; backdrop-filter: blur(12px);
-}
-.btn {
-  min-width: 170px; text-decoration: none; padding: 11px 14px;
-  border-radius: 12px; font-weight: 800; font-size: 12px;
-  text-align: center; display: flex; align-items: center; justify-content: center;
-}
-.btn-primary { background: var(--pink); color: #fff; }
-.btn-zalo { background: #eaf3ff; color: #1767b6; }
-.btn-pool { background: var(--mint); color: #21675d; border: 1px solid #d0eee4; }
-
-.bottom-nav {
-  display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
-  background: #0d0e14; border-top-left-radius: 18px; border-top-right-radius: 18px;
-  grid-template-columns: repeat(4, 1fr); align-items: center;
-  padding: 4px 6px; z-index: 101; box-shadow: 0 -10px 30px rgba(0,0,0,.22);
-}
-.bottom-nav-item {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-decoration: none; color: #8c8e9d; font-size: 11px; font-weight: 600; gap: 4px; cursor: pointer;
-}
-.bottom-nav-item svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
-.bottom-nav-item.active { color: #ff72a1; font-weight: 700; }
-
-/* RESPONSIVE */
-@media (max-width: 860px) {
-  .filters { grid-template-columns: 1fr 1fr; }
-  .company-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 760px) {
-  body { padding: 12px 12px 168px; }
-  .topbar { padding: 12px 16px; border-radius: 18px; top: 6px; }
-  .desktop-nav { display: none; }
-  .logo-box { width: 42px; height: 42px; flex-basis: 42px; }
-  .brand-name { font-size: 17px; }
-  .hero-section { padding: 20px; border-radius: 20px; }
-  .audience-grid, .job-list, .grid-main, .process-grid, .company-grid { grid-template-columns: 1fr; }
-  .span-2 { grid-column: auto; }
-  .employer-banner { flex-direction: column; align-items: flex-start; padding: 20px; }
-  .site-footer { flex-direction: column; align-items: flex-start; }
-  .bottom-nav { display: grid; }
-  .cta-bar {
-    bottom: 64px; display: grid; grid-template-columns: 1fr 1fr;
-    padding: 8px 10px; gap: 6px; border-top-left-radius: 12px; border-top-right-radius: 12px;
+@media(max-width:860px){.filters{grid-template-columns:1fr 1fr}.companies{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  body{padding:12px 12px 172px}
+  .topbar{top:6px;padding:12px 16px;border-radius:18px}
+  .nav{display:none}
+  .two-col,.jobs,.summary,.detail-grid,.companies,.steps{grid-template-columns:1fr}
+  .span-2{grid-column:auto}
+  .cta-bar{bottom:64px;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px}
+  .cta{min-width:0;font-size:10.5px;padding:9px 6px}
+  .cta-pool{grid-column:1/-1}
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:101;height:64px;
+    display:grid;grid-template-columns:repeat(4,1fr);align-items:center;
+    background:#0d0e14;border-top-left-radius:18px;border-top-right-radius:18px;
   }
-  .btn { min-width: 0; font-size: 10.5px; padding: 9px 6px; }
-  .btn-pool { grid-column: 1 / -1; }
-}
-@media (max-width: 420px) {
-  .brand-tag { display: none; }
-  .filters { grid-template-columns: 1fr; }
+  .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#8c8e9d;font-size:11px;font-weight:650;cursor:pointer}
+  .bottom-nav a svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+  .bottom-nav a.active{color:#ff72a1}
 }
 </style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand-link" href="./" onclick="goSection('home', event)">
-        <div class="logo-box">
-          <img src="logo.png" alt="Logo Bà mai se việc" onerror="this.style.display='none'; this.parentNode.textContent='♡';" />
-        </div>
-        <div>
-          <div class="brand-name">Bà mai se việc</div>
-          <div class="brand-tag">Mai mối đúng người · Kết nối đúng việc</div>
-        </div>
+      <a class="brand" href="./" onclick="go('home',event)">
+        <div class="logo"><img src="logo.png" alt="Logo Bà mai se việc" onerror="this.style.display='none';this.parentNode.textContent='♡'" /></div>
+        <div><div class="brand-title">Bà mai se việc</div><div class="brand-sub">Mai mối đúng người · Kết nối đúng việc</div></div>
       </a>
-
-      <nav class="desktop-nav" aria-label="Menu chính">
-        <a class="nav-item" data-nav="home" onclick="goSection('home', event)">
-          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          Trang chủ
-        </a>
-        <a class="nav-item" data-nav="jobs" onclick="goSection('jobs', event)">
-          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-          Việc ngon
-        </a>
-        <a class="nav-item" data-nav="companies" onclick="goSection('companies', event)">
-          <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
-          Công ty
-        </a>
-        <a class="nav-item" data-nav="about" onclick="goSection('about', event)">
-          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Về Bà mai
-        </a>
-      </nav>
+      <nav class="nav" id="desktop-nav"></nav>
     </header>
 
     <main id="app">Đang tải thông tin vị trí...</main>
 
-    <footer class="site-footer">
+    <footer class="footer">
+      <div><strong>Bà mai se việc</strong> — Mai mối đúng người. Kết nối đúng việc.</div>
       <div>
-        <strong>Bà mai se việc</strong>
-        <p>Mai mối đúng người. Kết nối đúng việc.</p>
-      </div>
-      <div class="footer-contact">
         <a href="mailto:bamaiseviec@gmail.com">bamaiseviec@gmail.com</a>
         <a href="https://zalo.me/0708978127" target="_blank" rel="noopener">Zalo: 0708978127</a>
       </div>
     </footer>
   </div>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="Điều hướng di động">
-    <a class="bottom-nav-item" data-nav="home" onclick="goSection('home', event)">
-      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span>Trang chủ</span>
-    </a>
-    <a class="bottom-nav-item" data-nav="jobs" onclick="goSection('jobs', event)">
-      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-      <span>Việc ngon</span>
-    </a>
-    <a class="bottom-nav-item" data-nav="companies" onclick="goSection('companies', event)">
-      <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
-      <span>Công ty</span>
-    </a>
-    <a class="bottom-nav-item" data-nav="about" onclick="goSection('about', event)">
-      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>Về Bà mai</span>
-    </a>
-  </nav>
-
-  <!-- Sticky CTA -->
   <div class="cta-bar">
-    <a class="btn btn-primary" id="btn-email" href="mailto:bamaiseviec@gmail.com">Gửi CV / Email</a>
-    <a class="btn btn-zalo" id="btn-zalo" href="https://zalo.me/0708978127" target="_blank" rel="noopener">Nhắn Zalo Bà mai se việc</a>
-    <a class="btn btn-pool" href="https://forms.gle/XnrpqXLx5WXhYJ416" target="_blank" rel="noopener">Chưa thấy job hợp? Sổ Bà mai</a>
+    <a class="cta cta-mail" id="cta-mail" href="mailto:bamaiseviec@gmail.com">Gửi CV / Email</a>
+    <a class="cta cta-zalo" href="https://zalo.me/0708978127" target="_blank" rel="noopener">Nhắn Zalo Bà mai se việc</a>
+    <a class="cta cta-pool" href="https://forms.gle/XnrpqXLx5WXhYJ416" target="_blank" rel="noopener">Chưa thấy job hợp? Sổ Bà mai</a>
   </div>
+  <nav class="bottom-nav" id="mobile-nav"></nav>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycby1Qqmt7-l98gyjXmDhsQwThKa7DBCMIutgYnfOAvQzCiSQYH9n0fCxhMKUTxNKjhmcCA/exec";
-    const EMAIL_NHAN_CV = "bamaiseviec@gmail.com";
-    const ZALO_PHONE = "0708978127";
+    const EMAIL_CV = "bamaiseviec@gmail.com";
+    const ZALO = "0708978127";
 
-    let openJobs = [];
-    let currentView = "home"; // home | jobs | companies | about | detail
-    let currentId = "";
-    let showMore = false;
-    let searchQuery = "";
-    let selectedCity = "";
-    let selectedExp = "";
-    let selectedTag = "";
-    let selectedCompany = "";
+    const NAV_ITEMS = [
+      { key:"home", label:"Trang chủ", icon:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
+      { key:"jobs", label:"Việc ngon", icon:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>' },
+      { key:"companies", label:"Công ty", icon:'<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>' },
+      { key:"about", label:"Về Bà mai", icon:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' },
+    ];
 
-    const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const state = { jobs:[], view:"home", id:"", q:"", city:"", exp:"", tag:"", company:"", more:false };
+
+    const esc = s => String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
     const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
     const pick = (jd, keys) => {
       for (const k of keys) {
-        const val = jd[k.toLowerCase()];
-        if (val !== undefined && val !== null && String(val).trim() !== "") return String(val).trim();
+        const v = jd[k.toLowerCase()];
+        if (v !== undefined && v !== null && String(v).trim() !== "") return String(v).trim();
       }
       return "";
     };
 
-    function isOpenJob(jd) {
-      const s = pick(jd, ["hiện trạng", "trang_thai"]).toLowerCase();
-      return s && !s.includes("closed") && !s.includes("đã đóng") && !s.includes("ngừng") && s.includes("đang tuyển");
+    const isOpen = jd => {
+      const s = pick(jd, ["hiện trạng","trang_thai"]).toLowerCase();
+      return s && !/closed|đã đóng|ngừng/.test(s) && s.includes("đang tuyển");
+    };
+    const isHeadhunt = jd => {
+      const m = pick(jd, ["xác thực dữ liệu","xac_thuc_du_lieu","loai_tuyen"]).toLowerCase();
+      if (m.includes("mass")) return false;
+      return true; // Headhunt hoặc để trống -> bảo mật
+    };
+    const companyName = jd => isHeadhunt(jd)
+      ? (pick(jd, ["ten_hien_thi_cty","tên hiển thị cty"]) || "Đối tác bảo mật của Bà mai")
+      : (pick(jd, ["company","cong_ty"]) || "Bà mai se việc");
+    const expText = jd => pick(jd, ["kinh nghiệm","kinh_nghiem","experience"]) || "Trao đổi khi PV";
+    const tagsOf = jd => (pick(jd, ["tag","tags","nhan"]) || jd._colH || "").split(/[,;|]/).map(t=>t.trim()).filter(Boolean);
+
+    function renderNavs() {
+      const active = state.view === "detail" ? "jobs" : state.view;
+      const html = NAV_ITEMS.map(n => `<a class="${active===n.key?"active":""}" onclick="go('${n.key}',event)"><svg viewBox="0 0 24 24">${n.icon}</svg><span>${n.label}</span></a>`).join("");
+      document.getElementById("desktop-nav").innerHTML = html;
+      document.getElementById("mobile-nav").innerHTML = html;
     }
 
-    function isAnonymousJob(jd) {
-      const flag = pick(jd, ["an_danh", "ẩn danh", "hien_thi_cty"]).toLowerCase();
-      if (["true", "1", "có", "co", "yes", "ẩn", "an"].includes(flag)) return true;
-      const loai = pick(jd, ["loai_tuyen", "loại tuyển"]).toLowerCase();
-      if (loai.includes("headhunt") && ["", "ẩn", "an"].includes(flag)) return true;
-      return false;
-    }
-
-    function getDisplayCompany(jd) {
-      if (isAnonymousJob(jd)) {
-        return pick(jd, ["ten_hien_thi_cty", "tên hiển thị cty"]) || "Đối tác bảo mật của Bà mai";
-      }
-      return pick(jd, ["company", "cong_ty"]) || "Bà mai se việc";
-    }
-
-    function getExp(jd) {
-      return pick(jd, ["kinh nghiệm", "kinh_nghiem", "experience"]) || "Trao đổi khi phỏng vấn";
-    }
-
-    function getTags(jd) {
-      const raw = pick(jd, ["tag", "tags", "nhan"]) || jd._colH || "";
-      return raw ? raw.split(/[,;|]/).map(t => t.trim()).filter(Boolean) : [];
-    }
-
-    function tagClass(t) {
-      const s = t.toLowerCase();
-      if (s.includes("mới") || s.includes("new")) return "tag-moi";
-      if (s.includes("gấp") || s.includes("gap")) return "tag-gap";
-      if (s.includes("số lượng") || s.includes("sll")) return "tag-sll";
-      if (s.includes("fresher") || s.includes("không yêu cầu")) return "tag-fresher";
-      if (s.includes("lương") || s.includes("thu nhập") || s.includes("thưởng")) return "tag-luong";
-      return "tag-default";
-    }
-
-    function renderTagChips(jd) {
-      const anonBadge = isAnonymousJob(jd) ? `<span class="tag-chip tag-anon">Bảo mật</span>` : "";
-      return anonBadge + getTags(jd).map(t => `<span class="tag-chip ${tagClass(t)}">${esc(t)}</span>`).join("");
-    }
-
-    function jobCardHtml(j) {
-      const ma = pick(j, ["mã job", "ma_jd"]) || "JD";
-      const vt = pick(j, ["vị trí", "tieu_de"]) || "Vị trí tuyển dụng";
-      const luong = pick(j, ["mức lương", "luong"]) || "Thỏa thuận";
-      const exp = getExp(j);
-      const kv = [pick(j, ["địa điểm", "dia_diem"]), pick(j, ["thành phố", "thanh_pho"])].filter(Boolean).join(", ");
-      const cty = getDisplayCompany(j);
+    function jobCard(j) {
+      const ma = pick(j, ["mã job","ma_jd"]) || "JD";
+      const vt = pick(j, ["vị trí","tieu_de"]) || "Vị trí tuyển dụng";
+      const luong = pick(j, ["mức lương","luong"]) || "Thỏa thuận";
+      const kv = [pick(j, ["địa điểm","dia_diem"]), pick(j, ["thành phố","thanh_pho"])].filter(Boolean).join(", ");
+      const anon = isHeadhunt(j) ? `<span class="badge b-anon">Bảo mật</span>` : "";
+      const tags = tagsOf(j).map(t => `<span class="badge b-tag">${esc(t)}</span>`).join("");
       return `
-        <a class="job-item" href="?id=${encodeURIComponent(ma)}" onclick="openJob('${esc(ma)}', event)">
-          <div class="badges-row">
-            <span class="code-chip">${esc(ma)}</span>
-            ${renderTagChips(j)}
-          </div>
+        <a class="job" href="?id=${encodeURIComponent(ma)}" onclick="openJob('${esc(ma)}',event)">
+          <div class="badges"><span class="badge b-code">${esc(ma)}</span>${anon}${tags}</div>
           <div class="job-title">${esc(vt)}</div>
-          <div class="job-sub">${esc(cty)}${kv ? " · " + esc(kv) : ""}</div>
-          <div class="job-sub"><strong>${esc(luong)}</strong> · ${esc(exp)}</div>
-        </a>
-      `;
+          <div class="job-meta">${esc(companyName(j))}${kv ? " · "+esc(kv) : ""}</div>
+          <div class="job-meta"><strong>${esc(luong)}</strong> · ${esc(expText(j))}</div>
+        </a>`;
     }
 
-    function getFilteredJobs(excludeCode = "") {
-      const q = searchQuery.trim().toLowerCase();
-      return openJobs.filter(j => {
-        const ma = pick(j, ["mã job", "ma_jd"]);
-        if (excludeCode && ma === excludeCode) return false;
-
-        const city = pick(j, ["thành phố", "thanh_pho"]);
-        const exp = getExp(j);
-        const tags = getTags(j).map(t => t.toLowerCase());
-        const cty = getDisplayCompany(j);
-
-        if (selectedCompany && (isAnonymousJob(j) || cty !== selectedCompany)) return false;
-        if (selectedCity && city !== selectedCity) return false;
-        if (selectedExp && exp !== selectedExp) return false;
-        if (selectedTag && !tags.includes(selectedTag.toLowerCase())) return false;
+    function filteredJobs(exclude="") {
+      const q = state.q.trim().toLowerCase();
+      return state.jobs.filter(j => {
+        const ma = pick(j, ["mã job","ma_jd"]);
+        if (exclude && ma === exclude) return false;
+        if (state.company && (isHeadhunt(j) || companyName(j) !== state.company)) return false;
+        if (state.city && pick(j, ["thành phố","thanh_pho"]) !== state.city) return false;
+        if (state.exp && expText(j) !== state.exp) return false;
+        if (state.tag && !tagsOf(j).map(t=>t.toLowerCase()).includes(state.tag.toLowerCase())) return false;
         if (q) {
-          const hay = [ma, pick(j, ["vị trí", "tieu_de"]), cty, city, pick(j, ["địa điểm", "dia_diem"]), pick(j, ["mức lương", "luong"]), exp, tags.join(" ")].join(" ").toLowerCase();
+          const hay = [ma, pick(j,["vị trí","tieu_de"]), companyName(j), pick(j,["thành phố","thanh_pho"]), pick(j,["mức lương","luong"]), expText(j), tagsOf(j).join(" ")].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
     }
 
-    function renderJobBoard(titleText, excludeCode = "") {
-      const cities = [...new Set(openJobs.map(j => pick(j, ["thành phố", "thanh_pho"])).filter(Boolean))];
-      const exps = [...new Set(openJobs.map(getExp).filter(Boolean))];
-      const tags = [...new Set(openJobs.flatMap(getTags))];
+    function boardHtml(title, exclude="") {
+      const cities = [...new Set(state.jobs.map(j=>pick(j,["thành phố","thanh_pho"])).filter(Boolean))];
+      const exps = [...new Set(state.jobs.map(expText).filter(Boolean))];
+      const tags = [...new Set(state.jobs.flatMap(tagsOf))];
+      const list = filteredJobs(exclude);
+      const hasFilter = Boolean(state.q.trim() || state.city || state.exp || state.tag || state.company);
+      const limit = exclude ? 4 : 12;
+      const items = (state.more || hasFilter) ? list : list.slice(0, limit);
 
-      const filtered = getFilteredJobs(excludeCode);
-      const hasFilter = Boolean(searchQuery.trim() || selectedCity || selectedExp || selectedTag || selectedCompany);
-      const limit = excludeCode ? 4 : 12;
-      const items = (showMore || hasFilter) ? filtered : filtered.slice(0, limit);
-
-      const activeCompanyBar = selectedCompany
-        ? `<div class="active-filter-bar">Đang lọc theo công ty: <strong>${esc(selectedCompany)}</strong> <button class="clear-filter-btn" onclick="clearCompany()">Xóa lọc ×</button></div>`
-        : "";
+      const sel = (opts, cur, placeholder, fn) => `<select class="select" onchange="${fn}(this.value)"><option value="">${placeholder}</option>${opts.map(o=>`<option value="${esc(o)}" ${o===cur?"selected":""}>${esc(o)}</option>`).join("")}</select>`;
 
       return `
-        <div class="card span-2" id="job-board">
-          <div class="board-head">
-            <h2 style="margin:0;">${esc(titleText)} (${filtered.length})</h2>
-            ${(!hasFilter && filtered.length > limit) ? `<button class="toggle-btn" onclick="toggleBoard()">${showMore ? "Thu gọn" : "Xem thêm (" + filtered.length + ")"}</button>` : ""}
+        <div class="card span-2">
+          <div class="board-top">
+            <h2 style="margin:0">${esc(title)} (${list.length})</h2>
+            ${(!hasFilter && list.length>limit) ? `<button class="more-btn" onclick="state.more=!state.more;render()">${state.more?"Thu gọn":"Xem thêm ("+list.length+")"}</button>` : ""}
           </div>
-          ${activeCompanyBar}
+          ${state.company ? `<div class="chip-bar">Đang lọc công ty: <strong>${esc(state.company)}</strong> <button class="chip-clear" onclick="state.company='';render()">Xóa lọc ×</button></div>` : ""}
           <div class="filters">
-            <input id="job-search" class="input" type="search" placeholder="Tìm mã job, vị trí, công ty, khu vực..." oninput="handleSearch(this.value)" />
-            <select class="select" onchange="handleCity(this.value)">
-              <option value="">Tất cả thành phố</option>
-              ${cities.map(c => `<option value="${esc(c)}" ${c === selectedCity ? "selected" : ""}>${esc(c)}</option>`).join("")}
-            </select>
-            <select class="select" onchange="handleExp(this.value)">
-              <option value="">Tất cả kinh nghiệm</option>
-              ${exps.map(e => `<option value="${esc(e)}" ${e === selectedExp ? "selected" : ""}>${esc(e)}</option>`).join("")}
-            </select>
-            <select class="select" onchange="handleTag(this.value)">
-              <option value="">Tất cả nhãn (Tag)</option>
-              ${tags.map(t => `<option value="${esc(t)}" ${t === selectedTag ? "selected" : ""}>${esc(t)}</option>`).join("")}
-            </select>
+            <input id="q-input" class="input" type="search" placeholder="Tìm mã job, vị trí, công ty, khu vực..." oninput="state.q=this.value;render(true)" />
+            ${sel(cities, state.city, "Tất cả thành phố", "setFilter('city',")}
+            ${sel(exps, state.exp, "Tất cả kinh nghiệm", "setFilter('exp',")}
+            ${sel(tags, state.tag, "Tất cả nhãn (Tag)", "setFilter('tag',")}
           </div>
-          <div class="job-list">
-            ${items.length ? items.map(jobCardHtml).join("") : `<p class="empty-tip">Chưa có vị trí khớp bộ lọc — bạn có thể gửi CV vào sổ Bà mai ở thanh bên dưới nhé.</p>`}
-          </div>
-        </div>
-      `;
+          <div class="jobs">${items.length ? items.map(jobCard).join("") : `<p class="muted">Chưa có vị trí khớp bộ lọc — gửi CV vào sổ Bà mai nhé.</p>`}</div>
+        </div>`;
     }
 
-    function renderHomeView() {
-      const hotJobs = openJobs.slice(0, 4);
+    function homeView() {
       return `
-        <section class="hero-section">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> PERSONAL HEADHUNTING · TALENT CONNECTION</div>
-          <h1 class="hero-title">Đúng người. <span>Đúng việc.</span><br>Đúng thời điểm.</h1>
-          <p class="home-intro">Bà mai se việc kết nối người phù hợp với cơ hội nghề nghiệp phù hợp — đồng hành cùng ứng viên và doanh nghiệp bằng sự tận tâm, rõ ràng.</p>
-          <div class="home-actions">
-            <button class="home-btn home-btn-primary" onclick="goSection('jobs')">Khám phá việc đang tuyển <span>↗</span></button>
-            <button class="home-btn home-btn-light" onclick="goSection('companies')">Xem đối tác & Doanh nghiệp</button>
+        <section class="panel">
+          <div class="eyebrow"><span class="dot"></span> PERSONAL HEADHUNTING · TALENT CONNECTION</div>
+          <h1>Đúng người. <span>Đúng việc.</span><br>Đúng thời điểm.</h1>
+          <p class="lead">Bà mai se việc kết nối người phù hợp với cơ hội nghề nghiệp phù hợp — đồng hành cùng ứng viên và doanh nghiệp bằng sự tận tâm, rõ ràng.</p>
+          <div class="actions">
+            <button class="action-btn action-primary" onclick="go('jobs')">Khám phá việc đang tuyển ↗</button>
+            <button class="action-btn action-mint" onclick="go('companies')">Xem đối tác & Doanh nghiệp</button>
           </div>
-          <div class="hero-proof"><span>♡</span> Kết nối có chọn lọc <i>·</i> Tư vấn tận tâm <i>·</i> Đồng hành đến khi phù hợp</div>
         </section>
-
-        <section class="audience-grid">
-          <article class="audience-card">
-            <div class="audience-icon">✦</div>
-            <div>
-              <span class="mini-label">DÀNH CHO ỨNG VIÊN</span>
-              <h2>Tìm một công việc<br>thật sự phù hợp?</h2>
-              <p>Lọc việc ngon theo khu vực, số năm kinh nghiệm hoặc gửi CV để Bà mai kết nối.</p>
-              <a class="text-link" onclick="goSection('jobs')">Tìm việc cùng Bà mai <span>→</span></a>
-            </div>
-            <div class="decor">✳</div>
-          </article>
-          <article class="audience-card employer-card">
-            <div class="audience-icon">♡</div>
-            <div>
-              <span class="mini-label" style="color:#2a8b7d;">DÀNH CHO DOANH NGHIỆP</span>
-              <h2>Cần tìm đúng người<br>cho đội ngũ?</h2>
-              <p>Chia sẻ nhu cầu tuyển dụng (mass hoặc headhunt bảo mật). Bà mai hỗ trợ tìm đúng người.</p>
-              <a class="text-link" onclick="goSection('companies')">Xem cách hợp tác <span>→</span></a>
-            </div>
-            <div class="decor decor-heart">♡</div>
-          </article>
+        <section class="two-col">
+          <div class="role-card" onclick="go('jobs')"><span class="mini">DÀNH CHO ỨNG VIÊN</span><h3>Tìm công việc phù hợp?</h3><p>Lọc theo khu vực, kinh nghiệm hoặc gửi CV vào sổ Bà mai.</p><div class="link-pink">Tìm việc cùng Bà mai <span>→</span></div></div>
+          <div class="role-card mint" onclick="go('companies')"><span class="mini" style="color:#2a8b7d">DÀNH CHO DOANH NGHIỆP</span><h3>Cần tìm đúng người?</h3><p>Hỗ trợ tuyển Mass công khai hoặc Headhunt bảo mật.</p><div class="link-pink">Xem cách hợp tác <span>→</span></div></div>
         </section>
-
-        <section class="section-heading">
-          <div>
-            <span class="mini-label">OPPORTUNITIES</span>
-            <h2>Một vài vị trí đang mở</h2>
-          </div>
-          <a class="all-jobs-link" onclick="goSection('jobs')">Xem tất cả (${openJobs.length}) <span>↗</span></a>
-        </section>
-        <div class="job-list">${hotJobs.map(jobCardHtml).join("")}</div>
-      `;
+        <div class="board-top"><h2 style="margin:0">Vị trí nổi bật</h2><a class="link-pink" style="cursor:pointer" onclick="go('jobs',event)">Xem tất cả (${state.jobs.length}) <span>↗</span></a></div>
+        <div class="jobs">${state.jobs.slice(0,4).map(jobCard).join("")}</div>`;
     }
 
-    function renderCompaniesView() {
-      const publicMap = new Map();
-      let anonCount = 0;
-
-      openJobs.forEach(j => {
-        if (isAnonymousJob(j)) {
-          anonCount++;
-          return;
-        }
-        const name = getDisplayCompany(j);
-        const city = pick(j, ["thành phố", "thanh_pho"]);
-        if (!publicMap.has(name)) publicMap.set(name, { count: 0, cities: new Set() });
-        const entry = publicMap.get(name);
-        entry.count++;
-        if (city) entry.cities.add(city);
+    function companiesView() {
+      const map = new Map();
+      let anon = 0;
+      state.jobs.forEach(j => {
+        if (isHeadhunt(j)) return void anon++;
+        const name = companyName(j);
+        const city = pick(j, ["thành phố","thanh_pho"]);
+        if (!map.has(name)) map.set(name, { count:0, cities:new Set() });
+        const e = map.get(name); e.count++; if (city) e.cities.add(city);
       });
-
-      const cards = [...publicMap.entries()].map(([name, info]) => `
-        <div class="company-card" onclick="filterByCompany('${esc(name).replace(/'/g, "\\'")}')">
-          <div>
-            <h3>${esc(name)}</h3>
-            <div class="company-meta">${[...info.cities].join(", ") || "Nhiều khu vực"}</div>
-          </div>
-          <div class="company-count">${info.count} vị trí đang mở →</div>
-        </div>
-      `).join("");
-
+      const cards = [...map.entries()].map(([name, info]) => `
+        <div class="company" onclick="pickCompany('${esc(name).replace(/'/g,"\\'")}')">
+          <h3>${esc(name)}</h3>
+          <div class="job-meta">${[...info.cities].join(", ") || "Nhiều khu vực"}</div>
+          <div class="company-num">${info.count} vị trí đang mở →</div>
+        </div>`).join("");
       return `
-        <section class="section-heading">
-          <div>
-            <span class="mini-label">PARTNERS & EMPLOYERS</span>
-            <h2>Doanh nghiệp đang tuyển dụng</h2>
-            <p>Các đối tác công khai tên để bạn yên tâm tìm hiểu. Ngoài ra còn <strong>${anonCount}</strong> vị trí headhunt bảo mật trong mục Việc ngon.</p>
-          </div>
-        </section>
-        <div class="company-grid">${cards || `<p class="empty-tip">Đang cập nhật danh sách công ty...</p>`}</div>
-
-        <section class="employer-banner">
-          <div>
-            <span class="mini-label">FOR EMPLOYERS</span>
-            <h2>Tuyển đúng người.<br>Nhẹ gánh tuyển dụng.</h2>
-            <p>Hỗ trợ cả tuyển mass công khai thương hiệu và tuyển headhunt bảo mật thông tin. Phí dịch vụ trao đổi theo kết quả tuyển dụng thành công.</p>
-          </div>
-          <a href="https://zalo.me/${ZALO_PHONE}" target="_blank" rel="noopener" class="home-btn home-btn-primary">Gửi nhu cầu tuyển dụng <span>↗</span></a>
-        </section>
-      `;
+        <div class="board-top"><div><span class="mini">PARTNERS & EMPLOYERS</span><h2 style="margin:4px 0">Doanh nghiệp đang tuyển dụng</h2><p class="muted">Đối tác Mass công khai tên. Ngoài ra còn <strong>${anon}</strong> vị trí Headhunt bảo mật tại mục Việc ngon.</p></div></div>
+        <div class="companies">${cards || `<p class="muted">Đang cập nhật danh sách công ty...</p>`}</div>
+        <div class="panel" style="background:linear-gradient(110deg,#fff0f5,#f0eaff 58%,#e7f8f2)">
+          <span class="mini">FOR EMPLOYERS</span><h2>Tuyển đúng người. Nhẹ gánh tuyển dụng.</h2>
+          <p class="lead">Phí dịch vụ trao đổi theo kết quả tuyển dụng thành công.</p>
+          <a class="action-btn action-primary" href="https://zalo.me/${ZALO}" target="_blank" rel="noopener">Gửi nhu cầu tuyển dụng ↗</a>
+        </div>`;
     }
 
-    function renderAboutView() {
+    function aboutView() {
       return `
-        <section class="hero-section">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> ABOUT BÀ MAI SE VIỆC</div>
-          <h1 class="hero-title">Một kết nối tốt bắt đầu<br>từ <span>sự thấu hiểu.</span></h1>
-          <p class="home-intro">Không chỉ gửi CV — Bà mai muốn giúp ứng viên và doanh nghiệp tìm được lựa chọn phù hợp lâu dài thông qua sự lắng nghe và tư vấn minh bạch.</p>
+        <section class="panel">
+          <div class="eyebrow"><span class="dot"></span> ABOUT BÀ MAI SE VIỆC</div>
+          <h1>Một kết nối tốt bắt đầu từ <span>sự thấu hiểu.</span></h1>
+          <p class="lead">Không chỉ gửi CV — Bà mai giúp hai bên tìm lựa chọn phù hợp lâu dài.</p>
         </section>
-
-        <div class="process-grid">
-          <article class="process-step">
-            <span class="step-no">01</span>
-            <div class="step-icon step-pink">♡</div>
-            <h3>Lắng nghe</h3>
-            <p>Tìm hiểu mong muốn, năng lực của ứng viên và nhu cầu thực tế của doanh nghiệp.</p>
-          </article>
-          <article class="process-step">
-            <span class="step-no">02</span>
-            <div class="step-icon step-yellow">✦</div>
-            <h3>Kết nối</h3>
-            <p>Đối chiếu tiêu chí và giới thiệu những cơ hội hoặc ứng viên phù hợp nhất.</p>
-          </article>
-          <article class="process-step">
-            <span class="step-no">03</span>
-            <div class="step-icon step-mint">↗</div>
-            <h3>Đồng hành</h3>
-            <p>Hỗ trợ trao đổi xuyên suốt quá trình phỏng vấn để kết nối đi đến kết quả tốt.</p>
-          </article>
+        <div class="steps">
+          <div class="step"><div class="step-icon s1">♡</div><h3>01. Lắng nghe</h3><p class="muted">Hiểu mong muốn ứng viên và nhu cầu thật của doanh nghiệp.</p></div>
+          <div class="step"><div class="step-icon s2">✦</div><h3>02. Kết nối</h3><p class="muted">Đối chiếu tiêu chí và giới thiệu đúng cơ hội.</p></div>
+          <div class="step"><div class="step-icon s3">↗</div><h3>03. Đồng hành</h3><p class="muted">Hỗ trợ trao đổi xuyên suốt quá trình phỏng vấn.</p></div>
         </div>
-
-        <div class="card">
-          <h2>Liên hệ trực tiếp với Bà mai</h2>
-          <p><strong>Email nhận CV:</strong> ${EMAIL_NHAN_CV}\n<strong>Zalo trao đổi nhanh:</strong> ${ZALO_PHONE}</p>
-        </div>
-      `;
+        <div class="card"><h2>Liên hệ Bà mai</h2><p>Email: ${EMAIL_CV}\nZalo: ${ZALO}</p></div>`;
     }
 
-    function block(title, content, cls = "", hideIfEmpty = false) {
-      if (!content && hideIfEmpty) return "";
-      return `<div class="card ${cls}"><h2>${esc(title)}</h2>${content ? `<p>${rich(content)}</p>` : `<p class="empty-tip">Đang cập nhật — nhắn Zalo Bà mai để nhận JD đầy đủ nhé.</p>`}</div>`;
-    }
-
-    function renderDetailView() {
-      const jd = openJobs.find(x => pick(x, ["mã job", "ma_jd"]) === currentId) || openJobs[0];
+    function detailView() {
+      const jd = state.jobs.find(x => pick(x,["mã job","ma_jd"]) === state.id) || state.jobs[0];
       if (!jd) return `<div class="card">Hiện chưa có vị trí đang tuyển nào mở.</div>`;
-
-      const ma = pick(jd, ["mã job", "ma_jd"]) || "JD";
-      currentId = ma;
-      const vt = pick(jd, ["vị trí", "tieu_de"]) || "Vị trí tuyển dụng";
-      const luong = pick(jd, ["mức lương", "luong"]) || "Thỏa thuận";
-      const gio = pick(jd, ["thời gian làm việc", "gio_lam"]) || "Trao đổi khi PV";
-      const kv = [pick(jd, ["địa điểm", "dia_diem"]), pick(jd, ["thành phố", "thanh_pho"])].filter(Boolean).join(", ") || "-";
-      const exp = getExp(jd);
-      const cty = getDisplayCompany(jd);
-      const note = pick(jd, ["ghi chú cho ứng viên", "loi_ba_mai"]);
-      const pref = pick(jd, ["preferred", "ưu tiên", "uu_tien"]);
+      const ma = pick(jd,["mã job","ma_jd"]) || "JD";
+      const vt = pick(jd,["vị trí","tieu_de"]) || "Vị trí tuyển dụng";
+      const pref = pick(jd,["preferred","ưu tiên","uu_tien"]);
+      const note = pick(jd,["ghi chú cho ứng viên","loi_ba_mai"]);
+      const box = (t, c, cls="", hide=false) => (!c && hide) ? "" : `<div class="card ${cls}"><h2>${esc(t)}</h2><p>${c ? rich(c) : "Đang cập nhật — nhắn Zalo Bà mai để nhận JD đầy đủ."}</p></div>`;
 
       document.title = `${ma} - ${vt} | Bà mai se việc`;
-      document.getElementById("btn-email").href = `mailto:${EMAIL_NHAN_CV}?subject=${encodeURIComponent("Ứng tuyển " + ma + " - " + vt)}`;
+      document.getElementById("cta-mail").href = `mailto:${EMAIL_CV}?subject=${encodeURIComponent("Ứng tuyển "+ma+" - "+vt)}`;
 
       return `
-        <a class="back-btn" onclick="goSection('jobs', event)">← Quay lại danh sách Việc ngon</a>
-        <div class="hero-section">
-          <div class="badges-row">
-            <span class="code-chip">${esc(ma)}</span>
-            ${renderTagChips(jd)}
-          </div>
-          <h1 class="job-detail-title">${esc(vt)}</h1>
-          <div class="meta">${esc(cty)}</div>
+        <a class="back" onclick="go('jobs',event)">← Quay lại danh sách Việc ngon</a>
+        <section class="panel">
+          <div class="badges"><span class="badge b-code">${esc(ma)}</span>${isHeadhunt(jd)?`<span class="badge b-anon">Bảo mật</span>`:""}${tagsOf(jd).map(t=>`<span class="badge b-tag">${esc(t)}</span>`).join("")}</div>
+          <h1 style="font-size:24px">${esc(vt)}</h1>
+          <div class="job-meta">${esc(companyName(jd))}</div>
           <div class="summary">
-            <div class="pill"><small>Mức lương</small><strong>${esc(luong)}</strong></div>
-            <div class="pill"><small>Thời gian</small><strong>${esc(gio)}</strong></div>
-            <div class="pill"><small>Khu vực</small><strong>${esc(kv)}</strong></div>
-            <div class="pill"><small>Kinh nghiệm</small><strong>${esc(exp)}</strong></div>
+            <div class="pill"><small>Mức lương</small><strong>${esc(pick(jd,["mức lương","luong"])||"Thỏa thuận")}</strong></div>
+            <div class="pill"><small>Thời gian</small><strong>${esc(pick(jd,["thời gian làm việc","gio_lam"])||"Trao đổi khi PV")}</strong></div>
+            <div class="pill"><small>Khu vực</small><strong>${esc([pick(jd,["địa điểm","dia_diem"]),pick(jd,["thành phố","thanh_pho"])].filter(Boolean).join(", ")||"-")}</strong></div>
+            <div class="pill"><small>Kinh nghiệm</small><strong>${esc(expText(jd))}</strong></div>
           </div>
+        </section>
+        <div class="detail-grid">
+          ${box("Công việc chính", pick(jd,["description","cong_viec"]))}
+          ${box("Quyền lợi", pick(jd,["benefits","quyen_loi"]))}
+          ${box("Yêu cầu", pick(jd,["requirements","yeu_cau"]), pref?"":"span-2")}
+          ${box("Ưu tiên ứng viên", pref, "", true)}
         </div>
-
-        <div class="grid-main">
-          ${block("Công việc chính", pick(jd, ["description", "cong_viec"]))}
-          ${block("Quyền lợi", pick(jd, ["benefits", "quyen_loi"]))}
-          ${block("Yêu cầu", pick(jd, ["requirements", "yeu_cau"]), pref ? "" : "span-2")}
-          ${block("Ưu tiên ứng viên", pref, "", true)}
-        </div>
-
-        ${note ? `
-          <div class="bamai-note">
-            <h3>Bà mai nhắn bạn một chút</h3>
-            <p>${rich(note)}</p>
-            <span class="bamai-sign">Thân gửi, Bà mai ♡</span>
-          </div>
-        ` : ""}
-
-        ${renderJobBoard("Các việc làm tương tự khác", ma)}
-      `;
+        ${note ? `<div class="bamai-note"><h3>Lời nhắn từ bà mai</h3><p>${rich(note)}</p><div class="bamai-sign">Thân gửi, Bà mai ❤️</div></div>` : ""}
+        ${boardHtml("Các việc làm tương tự khác", ma)}`;
     }
 
-    function renderPage() {
-      const activeEl = document.activeElement;
-      const hadFocus = activeEl && activeEl.id === "job-search";
-      const caret = hadFocus ? activeEl.selectionStart : null;
-
-      if (currentView !== "detail") {
+    function render(keepFocus=false) {
+      const el = document.activeElement;
+      const pos = (keepFocus && el && el.id === "q-input") ? el.selectionStart : null;
+      if (state.view !== "detail") {
         document.title = "Bà mai se việc — Mai mối đúng người, kết nối đúng việc";
-        document.getElementById("btn-email").href = `mailto:${EMAIL_NHAN_CV}?subject=${encodeURIComponent("Gửi CV tìm việc cùng Bà mai se việc")}`;
+        document.getElementById("cta-mail").href = `mailto:${EMAIL_CV}?subject=${encodeURIComponent("Gửi CV tìm việc cùng Bà mai se việc")}`;
       }
-
-      const app = document.getElementById("app");
-      if (currentView === "home") app.innerHTML = renderHomeView();
-      else if (currentView === "jobs") app.innerHTML = renderJobBoard("Tất cả vị trí đang tuyển");
-      else if (currentView === "companies") app.innerHTML = renderCompaniesView();
-      else if (currentView === "about") app.innerHTML = renderAboutView();
-      else app.innerHTML = renderDetailView();
-
-      const input = document.getElementById("job-search");
-      if (input) {
-        input.value = searchQuery;
-        if (hadFocus) {
-          input.focus();
-          if (caret !== null) input.setSelectionRange(caret, caret);
-        }
-      }
-
-      const navKey = currentView === "detail" ? "jobs" : currentView;
-      document.querySelectorAll("[data-nav]").forEach(el => {
-        el.classList.toggle("active", el.getAttribute("data-nav") === navKey);
-      });
+      const views = { home:homeView, jobs:()=>boardHtml("Tất cả vị trí đang tuyển"), companies:companiesView, about:aboutView, detail:detailView };
+      document.getElementById("app").innerHTML = (views[state.view] || homeView)();
+      const qEl = document.getElementById("q-input");
+      if (qEl) { qEl.value = state.q; if (pos !== null) { qEl.focus(); qEl.setSelectionRange(pos, pos); } }
+      renderNavs();
     }
 
-    window.goSection = function(view, event) {
-      if (event) event.preventDefault();
-      currentView = view;
-      currentId = "";
-      history.pushState(null, "", window.location.pathname + (view === "home" ? "" : `#${view}`));
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      renderPage();
-    };
+    window.go = (view, e) => { if(e)e.preventDefault(); state.view=view; state.id=""; history.pushState(null,"",location.pathname+(view==="home"?"":"#"+view)); scrollTo({top:0,behavior:"smooth"}); render(); };
+    window.openJob = (ma, e) => { if(e)e.preventDefault(); state.view="detail"; state.id=ma; history.pushState(null,"","?id="+encodeURIComponent(ma)); scrollTo({top:0,behavior:"smooth"}); render(); };
+    window.pickCompany = name => { state.company=name; go("jobs"); };
+    window.setFilter = (k, v) => { state[k]=v; render(); };
 
-    window.openJob = function(ma, event) {
-      if (event) event.preventDefault();
-      currentView = "detail";
-      currentId = ma;
-      history.pushState(null, "", `?id=${encodeURIComponent(ma)}`);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      renderPage();
-    };
-
-    window.filterByCompany = function(name) {
-      selectedCompany = name;
-      goSection("jobs");
-    };
-
-    window.clearCompany = function() { selectedCompany = ""; renderPage(); };
-    window.toggleBoard = function() { showMore = !showMore; renderPage(); };
-    window.handleSearch = function(val) { searchQuery = val; renderPage(); };
-    window.handleCity = function(val) { selectedCity = val; renderPage(); };
-    window.handleExp = function(val) { selectedExp = val; renderPage(); };
-    window.handleTag = function(val) { selectedTag = val; renderPage(); };
-
-    function syncFromUrl() {
+    function syncUrl() {
       const id = (new URLSearchParams(location.search).get("id") || "").trim();
-      const hash = location.hash.replace("#", "");
-      if (id) {
-        currentView = "detail";
-        currentId = id;
-      } else if (["home", "jobs", "companies", "about"].includes(hash)) {
-        currentView = hash;
-      } else {
-        currentView = "home";
-      }
+      const hash = location.hash.replace("#","");
+      if (id) { state.view="detail"; state.id=id; }
+      else if (["home","jobs","companies","about"].includes(hash)) state.view=hash;
+      else state.view="home";
     }
+    addEventListener("popstate", () => { syncUrl(); render(); });
 
-    window.addEventListener("popstate", () => {
-      syncFromUrl();
-      renderPage();
-    });
-
-    async function init() {
-      syncFromUrl();
+    (async () => {
+      syncUrl();
       const res = await fetch(API_URL + "?t=" + Date.now());
       const data = await res.json();
-      openJobs = Array.isArray(data) ? data.filter(isOpenJob) : [];
-      renderPage();
-    }
-
-    init().catch(() => {
-      document.getElementById("app").textContent = "Không đọc được dữ liệu từ Web App. Kiểm tra lại quyền Anyone khi Deploy nhé.";
-    });
+      state.jobs = Array.isArray(data) ? data.filter(isOpen) : [];
+      render();
+    })().catch(() => { document.getElementById("app").textContent = "Không đọc được dữ liệu từ Web App."; });
   </script>
 </body>
 </html>
